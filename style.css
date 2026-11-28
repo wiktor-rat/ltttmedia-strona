@@ -2044,3 +2044,33 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
   .lp-float-cta { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 11px 18px; font-size: 14px; }
   .lp-page .site-footer { padding-bottom: 72px; }
 }
+
+/* ---------- Landing: zdjęcie założyciela (karta w hero, sekcja "Kto za tym stoi") ---------- */
+.lp-hero-grid.lp-hero--card { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: center; }
+.lp-hero--card .lp-hero-text { max-width: 720px; }
+.lp-hero--card h1 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; }
+.lp-hero-card { margin: 0; width: 340px; background: var(--white); border-radius: var(--radius-card); overflow: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
+.lp-hero-card img, .lp-founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+.lp-hero-card figcaption { padding: 16px 20px 18px; display: grid; gap: 2px; color: var(--navy); }
+.lp-hero-card figcaption strong { font-family: var(--font-display); font-size: 17px; font-weight: 800; }
+.lp-hero-card figcaption span { font-size: 14.5px; color: var(--muted); }
+.lp-hero-card figcaption small { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.lp-founder { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: start; }
+.lp-founder-photo img { border-radius: var(--radius-card); box-shadow: var(--shadow-card-hover); }
+.lp-founder-text .section-head { margin-bottom: 12px; }
+.lp-founder-text p { margin: 0 0 14px; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 680px; }
+.lp-founder-text p.lp-founder-name { color: var(--navy); font-weight: 700; font-size: 17px; }
+.lp-founder-tags { list-style: none; margin: 18px 0 26px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-founder-tags li { padding: 7px 14px; border-radius: var(--radius-pill); background: var(--blue-pale); color: var(--blue); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 960px) {
+  .lp-hero-grid.lp-hero--card { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lp-hero-card { width: 240px; }
+  .lp-hero-card figcaption { padding: 12px 14px 14px; }
+  .lp-hero-card figcaption strong { font-size: 15.5px; }
+  .lp-hero-card figcaption span { font-size: 13.5px; }
+  .lp-hero-card figcaption small { font-size: 12px; }
+}
+@media (max-width: 860px) {
+  .lp-founder { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .lp-founder-photo { width: 260px; }
+}
