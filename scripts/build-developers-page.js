@@ -36,6 +36,23 @@ const HERO_VIDEO = "";
 // Proporcje ramki: "16 / 9" (poziome) albo "9 / 16" (pionowe, np. rolka z telefonu).
 const HERO_VIDEO_RATIO = "16 / 9";
 
+// Zdjęcie Wiktora (kadr 4:5 bez znaku wyjścia). Osobne pliki od zdjęcia na stronie webinaru.
+const FOUNDER_IMG = "/img/wiktor-rataj-lp"; // .jpg 800x1000, -480.webp, -800.webp
+const FOUNDER_ALT = "Wiktor Rataj, założyciel LTTT MEDIA";
+const founderPicture = (sizes, eager) => `<picture>
+          <source type="image/webp" srcset="${FOUNDER_IMG}-480.webp 480w, ${FOUNDER_IMG}-800.webp 800w" sizes="${sizes}">
+          <img src="${FOUNDER_IMG}.jpg" width="800" height="1000" alt="${esc(FOUNDER_ALT)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
+        </picture>`;
+const HERO_CARD_NOTE = "Pracujemy tylko z branżą nieruchomości. Zaufało nam ponad 200 firm z branży.";
+// Sekcja "Kto za tym stoi" (tekst od Wiktora, dosłownie).
+const FOUNDER_TEXT = [
+  "Przedsiębiorca i założyciel LTTT MEDIA – agencji marketingowej specjalizującej się w sektorze nieruchomości, która obsłużyła ponad 200 firm z branży. Specjalizuje się w tworzeniu strategii marketingowych oraz systemów pozyskiwania klientów wspierających sprzedaż nieruchomości.",
+  "Realizowane przez jego agencję kampanie pozwoliły m.in. pozyskać kupującego na nieruchomość o wartości 1,29 mln zł w ciągu 7 dni, przy wydatkach na reklamę wynoszących zaledwie 455 zł.",
+  "W swojej pracy koncentruje się na całym procesie pozyskiwania klienta – od analizy grupy docelowej i komunikacji oferty, przez realizację kampanii reklamowych i kwalifikację kontaktów, aż po przekazanie potencjalnego nabywcy do działu sprzedaży. Pomaga firmom z sektora nieruchomości rozwiązywać problemy związane z wysokimi kosztami pozyskania klientów, niską jakością zapytań oraz brakiem przewidywalności w pozyskiwaniu potencjalnych nabywców.",
+  "Na pierwszej rozmowie spotkasz się z Wiktorem. Sprawdzicie, jak wygląda sprzedaż Twojej inwestycji i gdzie giną zapytania, a potem powie wprost, czy i jak możemy pomóc.",
+];
+const FOUNDER_TAGS = ["200+ firm z branży", "Tylko nieruchomości", "Rozmowa z założycielem"];
+
 // Sekcja "Dla kogo": krótki akapit o plusach współpracy i próg dopasowania (80+ lokali, jak na stronie webinaru).
 const FORWHO_PLUS = "Dostajesz jednego opiekuna, plan na pierwsze 30/60/90 dni i raport od reklamy do rezerwacji. Zapytania od osób z budżetem trafiają do Twoich handlowców na czas, a Ty widzisz, co naprawdę przynosi kupujących.";
 const FORWHO_LEAD = "Deweloperów mieszkaniowych z własnym działem sprzedaży i inwestycjami od 80+ lokali.";
@@ -222,7 +239,7 @@ const html = `<!DOCTYPE html>
 </header>
 <main id="main">
   <section class="section--navy subhero lp-hero" id="hero">
-    <div class="container lp-hero-grid lp-hero--single">
+    <div class="container lp-hero-grid lp-hero--card">
       <div class="lp-hero-text">
         <span class="eyebrow eyebrow--light">Silnik Sprzedaży Inwestycji · dla deweloperów</span>
         <h1>${esc(H1)}</h1>
@@ -231,8 +248,12 @@ const html = `<!DOCTYPE html>
           <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów się na bezpłatną konsultację</a>
         </div>
       </div>
-      ${/* WIDEO - przywrócić po nagraniu: odkomentuj linię niżej i usuń klasę lp-hero--single z kontenera hero.
+      ${/* WIDEO - przywrócić po nagraniu: zamień kartę ze zdjęciem (figure niżej) na linię poniżej.
       `<div class="lp-hero-video" style="aspect-ratio: ${esc(HERO_VIDEO_RATIO)}">${heroVideo()}</div>` */ ""}
+      <figure class="lp-hero-card">
+        ${founderPicture("(max-width: 960px) 240px, 340px", true)}
+        <figcaption><strong>Wiktor Rataj</strong><span>Założyciel LTTT MEDIA</span><small>${esc(HERO_CARD_NOTE)}</small></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -292,7 +313,22 @@ const html = `<!DOCTYPE html>
 
   <!-- TODO: case studies (min. 2: branża i kontekst, liczba przed, liczba po, czas, co zrobiliśmy) -->
 
-  <section class="section section--bg" id="cena">
+  <section class="section section--bg" id="zalozyciel">
+    <div class="container lp-founder">
+      <div class="lp-founder-photo">
+        ${founderPicture("(max-width: 860px) 260px, 380px", false)}
+      </div>
+      <div class="lp-founder-text">
+        <div class="section-head section-head--left"><span class="eyebrow">Założyciel</span><h2>Kto za tym stoi</h2></div>
+        <p class="lp-founder-name">Wiktor Rataj, założyciel LTTT MEDIA</p>
+        ${FOUNDER_TEXT.map((t) => `<p>${esc(t)}</p>`).join("\n        ")}
+        <ul class="lp-founder-tags">${FOUNDER_TAGS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów się na spotkanie</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="cena">
     <div class="container">
       <div class="section-head section-head--left"><span class="eyebrow">Cena</span><h2>Od 7 500 zł netto miesięcznie</h2></div>
       <div class="lp-price">
@@ -345,7 +381,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="section section--white" id="dlaczego-my">
+  <section class="section section--bg" id="dlaczego-my">
     <div class="container">
       <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Dlaczego my</span><h2>Czym różnimy się od konkurencji</h2></div>
       <table class="lp-cmp">
@@ -361,14 +397,14 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="section section--bg" id="faq">
+  <section class="section section--white" id="faq">
     <div class="container lp-narrow">
       <div class="section-head section-head--left"><span class="eyebrow">FAQ</span><h2>Najczęstsze pytania deweloperów</h2></div>
       <div class="lp-faq">${FAQ.map(([q, a]) => `<details class="lp-faq-item"><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</div>
     </div>
   </section>
 
-  <section class="section section--white" id="opinie">
+  <section class="section section--bg" id="opinie">
     <div class="container">
       <div class="section-head section-head--left"><span class="eyebrow">Opinie</span><h2>Co mówią o nas klienci</h2></div>
       <div class="carousel-wrap">
