@@ -25,8 +25,8 @@ const CRM_FORM_ID = "W5l05m6THTiEJ2dHwEc8";
 const CRM_FORM_URL = `https://api.leadconnectorhq.com/widget/form/${CRM_FORM_ID}`;
 
 const TOP_BANNER = "Partner w sprzedaży Twojej inwestycji";
-const H1 = "LTTT MEDIA pomaga deweloperom mieszkaniowym szybciej sprzedawać lokale poprzez reklamy Meta i Google oraz obsługę każdego zapytania.";
-const LEAD = "Dla deweloperów z własnym działem sprzedaży i inwestycją od ok. 80 lokali. Po 30 dniach widzisz w jednym raporcie, ile zapytań, spotkań i rezerwacji dały reklamy i ile to kosztowało.";
+const H1 = "Wróć do tempa sprzedaży, jakie zakładał Twój plan";
+const LEAD = "Sprzedaż zwolniła po pierwszych 30% lokali? Pierwsze zapytania się wyczerpały, handlowcy tracą czas na słabe kontakty, a dobre zapytania giną, bo nikt nie odpowiada na czas. W 30 dni pokażemy w jednym raporcie, ile zapytań, spotkań i rezerwacji dały reklamy i ile to kosztowało.";
 
 // Wideo w hero. Wklej link Vimeo (np. https://vimeo.com/123456789, a dla filmu niepublicznego
 // https://vimeo.com/123456789/abcdef1234), link YouTube albo adres pliku .mp4.
@@ -36,15 +36,9 @@ const HERO_VIDEO = "";
 // Proporcje ramki: "16 / 9" (poziome) albo "9 / 16" (pionowe, np. rolka z telefonu).
 const HERO_VIDEO_RATIO = "16 / 9";
 
-// Opis problemu przeniesiony z hero do sekcji "Dla kogo".
-const FORWHO_PROBLEM = "Pierwsze 30% lokali sprzedaje się samo: z listy zapisów, z poleceń i z bazy dewelopera. Potem zapytań ubywa, handlowcy tracą czas na słabe kontakty, a część dobrych zapytań ginie, bo nikt nie odpowiedział na czas.";
-
-const FORWHO_LEAD = "Deweloperów mieszkaniowych zatrudniających od 10 osób, z własnym działem sprzedaży i inwestycją od ok. 80 lokali, którzy sprzedali ok. 30% lokali i widzą, że tempo sprzedaży nie rośnie tak, jak zakładali.";
-const FORWHO = [
-  ["Deweloperzy mieszkaniowi (rynek pierwotny)", "od 10 pracowników, ok. 50–100 mln zł przychodu rocznie, min. 2 inwestycje, inwestycja 80–100 lokali", "Pierwsza fala sprzedaży (ok. 30% lokali) się wyczerpała, zapytań ubywa, a zarząd pyta o plan"],
-  ["Deweloperzy z własnym działem sprzedaży", "Zespół handlowców i własny CRM", "Zapytania z reklam trafiają do handlowców z opóźnieniem albo nikt do nich nie wraca"],
-  ["Deweloperzy z budżetem marketingowym od ok. 20–25 tys. zł miesięcznie", "Reklamy prowadzone przez agencję lub we własnym zakresie", "Dużo zapytań, mało spotkań, a nikt nie wie, co realnie przynosi kupujących"],
-];
+// Sekcja "Dla kogo": krótki akapit o plusach współpracy i próg dopasowania (80+ lokali, jak na stronie webinaru).
+const FORWHO_PLUS = "Dostajesz jednego opiekuna, plan na pierwsze 30/60/90 dni i raport od reklamy do rezerwacji. Zapytania od osób z budżetem trafiają do Twoich handlowców na czas, a Ty widzisz, co naprawdę przynosi kupujących.";
+const FORWHO_LEAD = "Deweloperów mieszkaniowych z własnym działem sprzedaży i inwestycjami od 80+ lokali.";
 const NOTFOR = ["Dla deweloperów, którzy chcą oddać sprzedaż na zewnątrz (zostawiamy ją Waszemu zespołowi).", "Dla inwestycji, w których problemem jest produkt, cena lub lokalizacja, bo reklamy tego nie naprawią."];
 
 const DELIV = [
@@ -87,7 +81,6 @@ const ROI_FEE = 7500; // abonament netto / mies. (cena "od")
 const ROI_DEFAULTS = { price: 650000, margin: 15, budget: 20000, months: 3 };
 
 const PRICE_TERMS = [
-  ["Umowa", "Minimum 3 miesiące. Po tym czasie możesz zrezygnować, a przy przedłużeniu współpracy obowiązuje miesięczny okres wypowiedzenia. Konta reklamowe i dane zostają u dewelopera, a kontakty z naszego CRM można wyeksportować."],
   ["Czy się zwróci?", "Policzymy to na liczbach Waszej inwestycji w planie 30 dni: ile dodatkowo trzeba sprzedać lokali, żeby pakiet się zwrócił, przy wartości jednego lokalu u Was. Szybki szacunek zrobisz w kalkulatorze poniżej."],
 ];
 
@@ -177,7 +170,7 @@ const tbl = (head, rows) =>
     .join("")}</tbody></table></div>`;
 
 const html = `<!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="lp-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -207,16 +200,18 @@ const html = `<!DOCTYPE html>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <div class="top-banner">${esc(TOP_BANNER)}</div>
-<header class="site-header lp-header">
+<header class="site-header lp-header" id="lpHeader">
   <div class="container">
     <a href="#" class="logo" aria-label="LTTT MEDIA">
       <span class="logo-main">LTTT MEDIA</span>
       <span class="logo-sub">LEAD TO THE TOP</span>
     </a>
     <nav class="lp-nav" aria-label="Sekcje strony">
-      <a href="#dla-kogo">Dla kogo</a>
-      <a href="#jak-to-dziala">Jak to działa</a>
+      <a href="#dla-kogo">Oferta</a>
+      <a href="#jak-to-dziala">Współpraca</a>
+      <a href="#opinie">Opinie</a>
       <a href="#cena">Cena</a>
+      <a href="#kalkulator">Kalkulator</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="lp-header-actions">
@@ -226,53 +221,24 @@ const html = `<!DOCTYPE html>
   </div>
 </header>
 <main id="main">
-  <section class="section--navy subhero lp-hero">
-    <div class="container lp-hero-grid">
+  <section class="section--navy subhero lp-hero" id="hero">
+    <div class="container lp-hero-grid lp-hero--single">
       <div class="lp-hero-text">
         <span class="eyebrow eyebrow--light">Silnik Sprzedaży Inwestycji · dla deweloperów</span>
         <h1>${esc(H1)}</h1>
         <p class="lp-hero-lead">${esc(LEAD)}</p>
         <div class="lp-hero-actions">
-          <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Zarezerwuj bezpłatną rozmowę diagnozującą</a>
+          <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów się na bezpłatną konsultację</a>
         </div>
       </div>
-      <div class="lp-hero-video" style="aspect-ratio: ${esc(HERO_VIDEO_RATIO)}">${heroVideo()}</div>
+      ${/* WIDEO - przywrócić po nagraniu: odkomentuj linię niżej i usuń klasę lp-hero--single z kontenera hero.
+      `<div class="lp-hero-video" style="aspect-ratio: ${esc(HERO_VIDEO_RATIO)}">${heroVideo()}</div>` */ ""}
     </div>
   </section>
 
-  <section class="section section--white" id="dla-kogo">
+  <section class="section section--white" id="co-dostajesz">
     <div class="container">
-      <div class="lp-who-head">
-        <div>
-          <span class="eyebrow">Dla kogo</span>
-          <h2>Dla deweloperów, którym tempo sprzedaży przestało rosnąć</h2>
-          <p class="lp-who-problem">${esc(FORWHO_PROBLEM)}</p>
-        </div>
-        <aside class="lp-who-fit">
-          <span class="lp-who-fit-label">Najlepiej pasujemy, dla</span>
-          <p>${esc(FORWHO_LEAD)}</p>
-        </aside>
-      </div>
-      <div class="lp-who-grid">${FORWHO.map(([sector, size, symptom], i) => `
-        <article class="lp-who-card">
-          <span class="lp-who-num">0${i + 1}</span>
-          <h3>${esc(sector)}</h3>
-          <dl>
-            <dt>Wielkość firmy</dt><dd>${esc(size)}</dd>
-            <dt>Symptom problemu</dt><dd class="lp-who-symptom">${esc(symptom)}</dd>
-          </dl>
-        </article>`).join("")}
-      </div>
-      <div class="lp-notfor">
-        <h3>Dla kogo to nie jest</h3>
-        <ul>${NOTFOR.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--bg" id="co-dostajesz">
-    <div class="container">
-      <div class="section-head section-head--left"><span class="eyebrow">Co konkretnie dostajesz</span><h2>Efekty współpracy z LTTT MEDIA</h2></div>
+      <div class="section-head section-head--left"><span class="eyebrow">Co konkretnie dostajesz</span><h2>Współpracując z nami zyskujesz</h2></div>
       <div class="lp-deliv">${DELIV.map(([tag, ic, q, a]) => `
         <article class="lp-deliv-card">
           <span class="lp-deliv-icon">${icon(ic)}</span>
@@ -280,6 +246,26 @@ const html = `<!DOCTYPE html>
           <h3>${esc(q)}</h3>
           <p class="lp-deliv-text">${esc(a)}</p>
         </article>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bg" id="dla-kogo">
+    <div class="container">
+      <div class="lp-who-head">
+        <div>
+          <span class="eyebrow">Dla kogo</span>
+          <h2>Dla deweloperów, którym tempo sprzedaży przestało rosnąć</h2>
+          <p class="lp-who-problem">${esc(FORWHO_PLUS)}</p>
+        </div>
+        <aside class="lp-who-fit">
+          <span class="lp-who-fit-label">Najlepiej pasujemy, dla</span>
+          <p>${esc(FORWHO_LEAD)}</p>
+        </aside>
+      </div>
+      <div class="lp-notfor">
+        <h3>Dla kogo to nie jest</h3>
+        <ul>${NOTFOR.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
       </div>
     </div>
   </section>
@@ -314,7 +300,7 @@ const html = `<!DOCTYPE html>
           <p class="lp-price-from">od</p>
           <p class="lp-price-amount">7 500 zł <span>netto / miesiąc</span></p>
           <p class="lp-price-note">${esc(PRICE_NOTE)}</p>
-          <a class="btn btn-primary btn-block" href="#rozmowa">Zarezerwuj bezpłatną rozmowę diagnozującą</a>
+          <a class="btn btn-primary btn-block lp-price-cta" href="#rozmowa">Umów się na spotkanie</a>
         </div>
         <div class="lp-price-in">
           <h3>W cenie</h3>
@@ -324,7 +310,7 @@ const html = `<!DOCTYPE html>
           <div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}
         </div>
       </div>
-      <div class="lp-price-terms">${PRICE_TERMS.map(([t, d]) => `
+      <div class="lp-price-terms lp-price-terms--single">${PRICE_TERMS.map(([t, d]) => `
         <div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}
       </div>
       <div class="lp-roi" id="kalkulator">
@@ -361,9 +347,9 @@ const html = `<!DOCTYPE html>
 
   <section class="section section--white" id="dlaczego-my">
     <div class="container">
-      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Dlaczego my</span><h2>Czym różnimy się od innych sposobów na przyspieszenie sprzedaży</h2></div>
+      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Dlaczego my</span><h2>Czym różnimy się od konkurencji</h2></div>
       <table class="lp-cmp">
-        <thead><tr><th scope="col">Alternatywa</th><th scope="col">Ich podejście</th><th scope="col" class="lp-cmp-ours">Nasze podejście <span>LTTT MEDIA</span></th></tr></thead>
+        <thead><tr><th scope="col">Ich sposoby</th><th scope="col">Ich podejście</th><th scope="col" class="lp-cmp-ours">Nasze podejście <span>LTTT MEDIA</span></th></tr></thead>
         <tbody>${COMPARE.map(([alt, theirs, ours]) => `
           <tr>
             <th scope="row">${esc(alt)}</th>
@@ -449,6 +435,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 </main>
+<a href="#rozmowa" class="btn btn-primary lp-float-cta" data-cta="sticky-floating" id="lpFloatCta" aria-hidden="true" tabindex="-1">Umów rozmowę</a>
 <footer class="site-footer">
   <div class="container">
     <span>© 2026 LTTT MEDIA | Lead To The Top Media Sp.&nbsp;z&nbsp;o.o.</span>
@@ -480,6 +467,28 @@ const html = `<!DOCTYPE html>
   }
   var f = $("roiForm"); if (!f) return;
   f.addEventListener("input", calc); calc();
+})();
+// Header: cień po przewinięciu. Pływający przycisk: widoczny po przewinięciu hero,
+// ukryty przy sekcji z formularzem i gdy widać baner zgody (consent.js).
+(function () {
+  var header = document.getElementById("lpHeader"), btn = document.getElementById("lpFloatCta");
+  var hero = document.getElementById("hero"), form = document.getElementById("rozmowa");
+  var pastHero = false, formVisible = false;
+  function update() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 4);
+    if (!btn) return;
+    var show = pastHero && !formVisible && !document.querySelector(".cookie-banner");
+    btn.classList.toggle("is-visible", show);
+    btn.setAttribute("aria-hidden", show ? "false" : "true");
+    btn.tabIndex = show ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window) {
+    if (hero) new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; update(); }).observe(hero);
+    if (form) new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; update(); }).observe(form);
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  if ("MutationObserver" in window) new MutationObserver(update).observe(document.body, { childList: true });
+  update();
 })();
 document.querySelectorAll(".carousel-arrow").forEach(function (b) {
   b.addEventListener("click", function () {

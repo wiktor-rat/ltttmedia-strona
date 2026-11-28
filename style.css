@@ -2021,3 +2021,26 @@ button.footer-link {
   .wb-hero-q { margin-top: 28px; padding: 18px 18px 18px 22px; font-size: 27px; }
   .wb-hero-q::before { top: 14px; bottom: 14px; }
 }
+
+/* ---------- Landing: uwagi marketera (hero 1 kolumna, sticky header, pływający przycisk) ---------- */
+html.lp-page { scroll-padding-top: 96px; overflow-x: clip; }
+.lp-page body { overflow-x: clip; }
+.lp-header { background: var(--white); transition: box-shadow 0.2s ease; }
+.lp-header.is-scrolled { box-shadow: 0 6px 20px rgba(11, 24, 48, 0.08); }
+.lp-hero-grid.lp-hero--single { grid-template-columns: minmax(0, 1fr); }
+.lp-hero--single .lp-hero-text { max-width: 720px; }
+.lp-hero--single h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; }
+.lp-hero--single .lp-hero-lead { max-width: 680px; }
+.lp-price-cta { white-space: nowrap; }
+.lp-price-terms--single { grid-template-columns: minmax(0, 1fr); }
+.lp-float-cta { position: fixed; right: 24px; bottom: 24px; z-index: 900; padding: 14px 22px; font-size: 15px; box-shadow: 0 12px 30px rgba(47, 95, 224, 0.35); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+.lp-float-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
+@media (max-width: 1200px) and (min-width: 961px) {
+  .lp-nav { gap: 18px; }
+  .lp-nav a { font-size: 14.5px; }
+}
+@media (max-width: 640px) {
+  .lp-float-cta { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 11px 18px; font-size: 14px; }
+  .lp-page .site-footer { padding-bottom: 72px; }
+}
