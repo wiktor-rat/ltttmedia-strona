@@ -94,8 +94,8 @@ const PRICE_EXTRA = [
 ];
 // Kalkulator zwrotu w sekcji Cena. Wartości startowe są przykładowe (użytkownik wpisuje swoje).
 const ROI_FEE = 7500; // abonament netto / mies. (cena "od")
-// TODO: potwierdź przykładowe wartości startowe.
-const ROI_DEFAULTS = { price: 650000, margin: 15, budget: 20000, months: 3 };
+// Wartości startowe potwierdzone przez Wiktora.
+const ROI_DEFAULTS = { price: 850000, margin: 30, budget: 16000, months: 3 };
 
 const PRICE_TERMS = [
   ["Czy się zwróci?", "Policzymy to na liczbach Waszej inwestycji w planie 30 dni: ile dodatkowo trzeba sprzedać lokali, żeby pakiet się zwrócił, przy wartości jednego lokalu u Was. Szybki szacunek zrobisz w kalkulatorze poniżej."],
