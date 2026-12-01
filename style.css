@@ -2093,3 +2093,8 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
 .lp-form-card .lp-form-note { margin-top: 18px; padding-top: 0; border: 0; }
 .lp-hero-card figcaption small strong { font-family: inherit; font-size: inherit; font-weight: 700; color: var(--navy); }
 .lp-cta-steps a { white-space: nowrap; }
+
+/* ---------- Strona podziękowania (landing deweloperów) ---------- */
+.ty-lead a { color: var(--blue-light); font-weight: 700; white-space: nowrap; }
+.ty-back { margin: 20px 0 0; text-align: center; }
+.ty-back a { color: var(--blue); font-weight: 700; }
