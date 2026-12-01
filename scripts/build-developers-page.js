@@ -78,6 +78,10 @@ const ICONS = {
   chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
@@ -561,6 +565,118 @@ document.querySelectorAll(".carousel-arrow").forEach(function (b) {
 </html>
 `;
 
-fs.mkdirSync(path.join(root, "silnik-sprzedazy-inwestycji"), { recursive: true });
+// ---------- Strona podziękowania: /silnik-sprzedazy-inwestycji/dziekujemy/ ----------
+// Formularz w CRM ma po wysłaniu przekierowywać na ten adres. Wyświetlenie strony = lead.
+// Pomiar: zdarzenie "generate_lead" w dataLayer (dla GTM, raz na sesję, żeby odświeżenie nie dublowało leada)
+// oraz data-meta-event="Lead" (consent.js wyśle je do Meta Pixela, jeśli w consent.js zostanie ustawione META_PIXEL_ID).
+const URL_THANKS = `${URL_PAGE}dziekujemy/`;
+const THANKS_NEXT = [
+  ["phone", "Do 24 godzin", "Propozycja terminu", "Wracamy telefonicznie lub e-mailem z propozycją terminu krótkiej rozmowy online (20–30 min)."],
+  ["target", "Rozmowa diagnozująca", "Omówimy lejek Twojej inwestycji", "Sprawdzimy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań. Bez prezentacji i długich briefów."],
+  ["video", "Do 3 dni roboczych", "Wstępny plan działań", "Dostajesz plan w formie krótkiego nagrania wideo na maila. Materiał możesz od razu przesłać zarządowi."],
+];
+const thanks = `<!DOCTYPE html>
+<html lang="pl" class="lp-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dziękujemy za zgłoszenie | LTTT MEDIA</title>
+<meta name="description" content="Dziękujemy za zgłoszenie. Odezwiemy się w ciągu 24 godzin z propozycją terminu rozmowy diagnozującej.">
+<link rel="canonical" href="${URL_THANKS}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1830">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function () {
+  // Lead: zdarzenie dla GTM, raz na sesję przeglądarki.
+  window.dataLayer = window.dataLayer || [];
+  var key = "lttt_lead_silnik", seen = false;
+  try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
+  if (!seen) window.dataLayer.push({ event: "generate_lead", lead_source: "silnik-sprzedazy-inwestycji", form_name: "Silnik Sprzedaży Inwestycji" });
+})();
+</script>
+<script src="/consent.js" defer></script>
+</head>
+<body data-meta-event="Lead">
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="top-banner">${esc(TOP_BANNER)}</div>
+<header class="site-header lp-header">
+  <div class="container">
+    <a href="/silnik-sprzedazy-inwestycji/" class="logo" aria-label="LTTT MEDIA, wróć do oferty">
+      <span class="logo-main">LTTT MEDIA</span>
+      <span class="logo-sub">LEAD TO THE TOP</span>
+    </a>
+    <div class="lp-header-actions">
+      <a href="tel:+48511205230" class="lp-header-phone">+48 511 205 230</a>
+      <a href="/silnik-sprzedazy-inwestycji/" class="btn btn-primary">Wróć do oferty</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="section--navy ty-hero">
+    <div class="container ty-hero-inner">
+      <span class="ty-check" aria-hidden="true">${icon("check")}</span>
+      <span class="eyebrow eyebrow--light">Zgłoszenie wysłane</span>
+      <h1>Dziękujemy, Twoje zgłoszenie dotarło</h1>
+      <p class="ty-lead">Odezwiemy się w ciągu 24 godzin z propozycją terminu krótkiej rozmowy online. Jeśli wolisz porozmawiać od razu, zadzwoń: <a href="tel:+48511205230">+48${"\u00a0"}511${"\u00a0"}205${"\u00a0"}230</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head section-head--left"><span class="eyebrow">Co dalej</span><h2>Co będzie się działo po zgłoszeniu</h2></div>
+      <ol class="wb-steps wb-steps--3">${THANKS_NEXT.map(([ic, when, t, d]) => `
+        <li class="wb-step">
+          <div class="wb-step-marker"><span class="wb-step-icon">${icon(ic)}</span></div>
+          <div class="wb-step-body">
+            <p class="wb-step-num">${esc(when)}</p>
+            <h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+          </div>
+        </li>`).join("")}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--bg">
+    <div class="container">
+      <div class="ty-contact">
+        <picture>
+          <source type="image/webp" srcset="${FOUNDER_IMG}-480.webp">
+          <img class="ty-avatar" src="${FOUNDER_IMG}.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="${esc(FOUNDER_ALT)}">
+        </picture>
+        <div class="ty-contact-text">
+          <p class="ty-contact-title">Do usłyszenia!</p>
+          <p class="ty-contact-sub">Wiktor Rataj, Founder &amp; Owner LTTT MEDIA. Masz pytanie przed rozmową? Napisz lub zadzwoń.</p>
+        </div>
+        <div class="ty-contact-actions">
+          <a class="btn btn-primary" href="tel:+48511205230">${icon("phone")}+48 511 205 230</a>
+          <a class="btn ty-btn-line" href="mailto:kontakt@ltttmedia.pl">${icon("mail")}kontakt@ltttmedia.pl</a>
+        </div>
+      </div>
+      <p class="ty-back"><a href="/silnik-sprzedazy-inwestycji/#kalkulator">Policz zwrot dla swojej inwestycji w kalkulatorze →</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 LTTT MEDIA | Lead To The Top Media Sp.&nbsp;z&nbsp;o.o.</span>
+    <a href="/#polityka-prywatnosci" class="footer-link">Polityka prywatności</a>
+    <a href="${FOUNDER_LINKEDIN}" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn: Wiktor Rataj</a>
+    <button type="button" class="footer-link" data-cookie-settings>Ustawienia cookies</button>
+  </div>
+</footer>
+</body>
+</html>
+`;
+
+fs.mkdirSync(path.join(root, "silnik-sprzedazy-inwestycji", "dziekujemy"), { recursive: true });
 fs.writeFileSync(path.join(root, "silnik-sprzedazy-inwestycji", "index.html"), html);
-console.log("Wygenerowano /silnik-sprzedazy-inwestycji/");
+fs.writeFileSync(path.join(root, "silnik-sprzedazy-inwestycji", "dziekujemy", "index.html"), thanks);
+console.log("Wygenerowano /silnik-sprzedazy-inwestycji/ i /silnik-sprzedazy-inwestycji/dziekujemy/");
