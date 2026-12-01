@@ -16,17 +16,19 @@ const GOOGLE_G_SVG = vm.runInNewContext(mainJs.match(/var GOOGLE_G_SVG =([\s\S]*
 // Link do wizytówki firmy w Google (wszystkie opinie). Puste = bez linku pod opiniami.
 const GOOGLE_REVIEWS_URL = "https://share.google/TbJWB8WzyjgWP5Did";
 const FOUNDER_LINKEDIN = "https://pl.linkedin.com/in/wiktor-rataj-66a68a34b";
+// Liczba z separatorem tysięcy jako spacja niełamliwa (U+00A0), np. 850 000.
+const nbsp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const TITLE = "Marketing dla deweloperów: Silnik Sprzedaży Inwestycji | LTTT MEDIA";
 const DESC = "Agencja marketingowa dla deweloperów mieszkaniowych. Reklamy Meta i Google plus obsługa każdego zapytania do rozmowy handlowca. Od 7 500 zł netto miesięcznie. Bezpłatna rozmowa diagnozująca.";
-// Formularz rezerwacji rozmowy z naszego CRM (osadzany w sekcji "Jak zacząć").
+// Formularz rezerwacji rozmowy z naszego CRM (osadzany w sekcji "Kolejny krok", #rozmowa).
 const CRM_FORM_ID = "W5l05m6THTiEJ2dHwEc8";
 const CRM_FORM_URL = `https://api.leadconnectorhq.com/widget/form/${CRM_FORM_ID}`;
 
 const TOP_BANNER = "Partner w sprzedaży Twojej inwestycji";
 const H1 = "Wróć do tempa sprzedaży, jakie zakładał Twój plan";
-const LEAD = "Sprzedaż zwolniła po pierwszych 30% lokali? Pierwsze zapytania się wyczerpały, handlowcy tracą czas na słabe kontakty, a dobre zapytania giną, bo nikt nie odpowiada na czas. W 30 dni pokażemy w jednym raporcie, ile zapytań, spotkań i rezerwacji dały reklamy i ile to kosztowało.";
+const LEAD = "Wdrażamy kompletny lejek pozyskiwania i obsługi zapytań dla inwestycji deweloperskich z własnym działem sprzedaży. Łączymy kampanie Meta i Google Ads, kwalifikację leadów oraz pełną atrybucję od kliknięcia do rezerwacji. Wszystko bez zmiany Waszego CRM-u.";
 
 // Wideo w hero. Wklej link Vimeo (np. https://vimeo.com/123456789, a dla filmu niepublicznego
 // https://vimeo.com/123456789/abcdef1234), link YouTube albo adres pliku .mp4.
@@ -43,31 +45,32 @@ const founderPicture = (sizes, eager) => `<picture>
           <source type="image/webp" srcset="${FOUNDER_IMG}-480.webp 480w, ${FOUNDER_IMG}-800.webp 800w" sizes="${sizes}">
           <img src="${FOUNDER_IMG}.jpg" width="800" height="1000" alt="${esc(FOUNDER_ALT)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
         </picture>`;
-const HERO_CARD_NOTE = "Pracujemy tylko z branżą nieruchomości. Zaufało nam ponad 200 firm z branży.";
-// Sekcja "Kto za tym stoi" (tekst od Wiktora, dosłownie).
+// Podpis karty w hero (HTML: pogrubione tylko słowo "nieruchomości").
+const HERO_CARD_NOTE_HTML = "Specjalizujemy się w promocji inwestycji deweloperskich. Zaufało nam ponad 200 firm z branży <strong>nieruchomości</strong>.";
+// Sekcja "Kto odpowiada za wynik" (tekst od Wiktora, dosłownie).
 const FOUNDER_TEXT = [
-  "Przedsiębiorca i założyciel LTTT MEDIA – agencji marketingowej specjalizującej się w sektorze nieruchomości, która obsłużyła ponad 200 firm z branży. Specjalizuje się w tworzeniu strategii marketingowych oraz systemów pozyskiwania klientów wspierających sprzedaż nieruchomości.",
-  "Realizowane przez jego agencję kampanie pozwoliły m.in. pozyskać kupującego na nieruchomość o wartości 1,29 mln zł w ciągu 7 dni, przy wydatkach na reklamę wynoszących zaledwie 455 zł.",
-  "W swojej pracy koncentruje się na całym procesie pozyskiwania klienta – od analizy grupy docelowej i komunikacji oferty, przez realizację kampanii reklamowych i kwalifikację kontaktów, aż po przekazanie potencjalnego nabywcy do działu sprzedaży. Pomaga firmom z sektora nieruchomości rozwiązywać problemy związane z wysokimi kosztami pozyskania klientów, niską jakością zapytań oraz brakiem przewidywalności w pozyskiwaniu potencjalnych nabywców.",
-  "Na pierwszej rozmowie spotkasz się z Wiktorem. Sprawdzicie, jak wygląda sprzedaż Twojej inwestycji i gdzie giną zapytania, a potem powie wprost, czy i jak możemy pomóc.",
+  "Od lat prowadzi LTTT MEDIA, agencję performance marketingu wyspecjalizowaną wyłącznie w nieruchomościach. Razem z zespołem obsłużył ponad 200 firm z branży, budując kampanie Meta i Google Ads spięte z kwalifikacją oraz obsługą zapytań w biurach sprzedaży.",
+  "Zamiast raportów z zasięgów i kliknięć rozlicza działania z realnego efektu sprzedażowego. Przykładowo jedna z kampanii zrealizowanych przez agencję przyniosła kupującego na nieruchomość za 1,29 mln zł w 7 dni, przy 455 zł wydanych na media.",
+  "Na pierwszej rozmowie spotkasz się bezpośrednio z Wiktorem, nie z handlowcem z zewnątrz. Przejrzycie obecny lejek inwestycji, namierzycie miejsca, w których uciekają zapytania, i dostaniesz jasną odpowiedź, czy oraz jak możemy pomóc.",
 ];
 const FOUNDER_TAGS = ["200+ firm z branży", "Tylko nieruchomości", "Rozmowa z założycielem"];
 
 // Sekcja "Dla kogo": krótki akapit o plusach współpracy i próg dopasowania (80+ lokali, jak na stronie webinaru).
-const FORWHO_PLUS = "Dostajesz jednego opiekuna, plan na pierwsze 30/60/90 dni i raport od reklamy do rezerwacji. Zapytania od osób z budżetem trafiają do Twoich handlowców na czas, a Ty widzisz, co naprawdę przynosi kupujących.";
-const FORWHO_LEAD = "Deweloperów mieszkaniowych z własnym działem sprzedaży i inwestycjami od 80+ lokali.";
-const NOTFOR = ["Dla deweloperów, którzy chcą oddać sprzedaż na zewnątrz (zostawiamy ją Waszemu zespołowi).", "Dla inwestycji, w których problemem jest produkt, cena lub lokalizacja, bo reklamy tego nie naprawią."];
+const FORWHO_PLUS = "Pracujemy z zarządami, dyrektorami sprzedaży i działami marketingu, u których wydatki na media nie przekładają się na rezerwacje. Wchodzimy tam, gdzie CPL rośnie, a raporty kończą się na kliknięciach. Zamieniamy rozproszone działania w jeden mierzalny proces.";
+const FORWHO_LEAD = "Deweloperzy mieszkaniowi z własnym działem sprzedaży i inwestycjami 80+ lokali.";
+const NOTFOR = ["Dla firm chcących oddać sprzedaż na zewnątrz. Wspieramy Wasz dział handlowy, nie zastępujemy go.", "Dla inwestycji z nietrafioną ceną, produktem lub lokalizacją. Kampanie przyspieszają popyt, ale nie naprawią błędów w ofercie."];
 
+// Sekcja "Jak budujemy tempo sprzedaży": [nagłówek h3, ikona, niebieski podtytuł, treść].
 const DELIV = [
-  ["Plan na 30/60/90 dni", "plan", "Co naprawić w sprzedaży w pierwszej kolejności?", "Zanim ruszymy z reklamami, sprawdzamy, czy sprzedaż zwolniła przez ruch, ofertę, stronę czy obsługę zapytań, i dajemy plan na 30/60/90 dni. Wiesz, co poprawiać najpierw, i nie przepalasz budżetu na kampanie, które nie mają szans zadziałać."],
-  ["Zapytania od osób z budżetem", "filter", "Jak mieć zapytania od osób z budżetem?", "Ustawiamy formularz, wykluczenia i optymalizację pod jakość zapytań, nie pod ich liczbę. Handlowcy rozmawiają z osobami z realną szansą zakupu i zdolnością kredytową, a nie z przypadkowymi kontaktami."],
-  ["Żadne zapytanie nie ginie", "bell", "Jak zrobić, żeby żadne zapytanie nie zginęło?", "W naszym CRM każde zapytanie dostaje ocenę, natychmiastową pierwszą odpowiedź (SMS i mailing), a handlowiec alert. Przeglądamy też obsługę zapytań u Was i wracamy do osób, które już pytały."],
-  ["Raport od reklamy do rezerwacji", "chart", "Czy da się zobaczyć drogę od reklamy do rezerwacji?", "Tak. Dostajesz raport od reklamy do rezerwacji: wydatki, liczba i koszt zapytań, spotkań i rezerwacji. Zarząd widzi, co przynosi kupujących, i decyduje na liczbach, nie na przeczuciach."],
-  ["Meta i Google, nie jeden kanał", "target", "Gdzie szukać kupujących, żeby nie polegać na jednym kanale?", "Przygotowujemy stronę inwestycji i prowadzimy kampanie w Meta (dogrzewanie i grupy kupujących) oraz Google (osoby aktywnie szukające mieszkania). Co tydzień optymalizujemy budżet pod to, co daje spotkania."],
-  ["Jeden opiekun, odpowiedź w 24 h", "user", "Ile pracy spadnie na Twój zespół?", "Niewiele. Masz jednego opiekuna i odpowiedź w 24 godziny. Start nie wymaga zmiany Waszego CRM ani długich briefów, a dostępy, piksele i formularze ustawiamy za Was."],
+  ["Diagnoza lejka i plan na 30/60/90 dni", "plan", "Najpierw usuwamy wąskie gardło, potem skalujemy media", "Zanim wydasz kolejną złotówkę na reklamy, sprawdzamy cały proces: od jakości ruchu i strony inwestycji po obsługę zapytań w biurze sprzedaży. Dostajesz konkretną roadmapę na 30/60/90 dni i wiesz, co blokuje rezerwacje, zamiast przepłacać budżet na ślepo."],
+  ["Kwalifikowane leady zamiast pustego wolumenu", "filter", "Optymalizacja kampanii pod spotkania, nie najniższy CPL", "Wdrażamy formularze z pytaniami kwalifikującymi, wykluczenia i optymalizację pod jakość kontaktów. Handlowcy przestają tracić czas na przypadkowe telefony i rozmawiają z klientami, którzy mają określony metraż, termin zakupu i realną zdolność finansową."],
+  ["Szczelna obsługa i reaktywacja bazy", "bell", "Natychmiastowy pierwszy kontakt i zero utraconych szans", "Każde zapytanie dostaje scoring, automatyczną pierwszą odpowiedź (SMS i e-mail), a doradca alert z priorytetem oddzwonienia. Audytujemy też obsługę w Waszym biurze sprzedaży i uruchamiamy sekwencję powrotną do uśpionych leadów, za które już zapłaciliście."],
+  ["Atrybucja od reklamy do rezerwacji", "chart", "Twarde KPI dla zarządu zamiast raportów z kliknięć", "Dostajesz przejrzysty raport łączący wydatki reklamowe z wynikiem biura sprzedaży: koszt kwalifikowanego leada, liczbę i koszt spotkań oraz rezerwacji. Zarząd i dział marketingu widzą dokładnie, które kampanie dowożą kupujących, i podejmują decyzje na liczbach."],
+  ["Synergia Meta Ads, Google Ads i strony inwestycji", "target", "Dywersyfikacja źródeł popytu pod jedną kontrolą", "Przygotowujemy dedykowany landing page inwestycji i łączymy dwa kanały: Google Ads przechwytuje osoby aktywnie szukające mieszkania, a Meta Ads buduje popyt i domyka remarketing. Co tydzień przesuwamy budżet tam, skąd realnie wpadają spotkania."],
+  ["Wdrożenie po naszej stronie, bez zmiany CRM-u", "user", "Jeden dedykowany opiekun i gwarancja odpowiedzi w 24h", "Start nie wymaga migracji Waszego systemu CRM ani wielostronicowych briefów. Konfigurację dostępów, pikseli, analityki konwersji i formularzy bierzemy na siebie. Twój zespół nie traci czasu na technikalia i ma bezpośredni kontakt z jednym opiekunem."],
 ];
 
-// Ikony do kart "Co dostajesz" (linie 24x24, kolor z CSS).
+// Ikony do kart "Jak budujemy tempo sprzedaży" (linie 24x24, kolor z CSS).
 const ICONS = {
   plan: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
   filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
@@ -79,42 +82,42 @@ const ICONS = {
 const icon = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
 const STEPS = [
-  ["Rozmowa diagnozująca", "20–30 minut, online. Sprawdzamy, gdzie hamuje sprzedaż inwestycji: ruch, oferta, strona czy obsługa zapytań. Nie przygotowujesz żadnych materiałów.", "20–30 minut"],
-  ["Plan pierwszych 30 dni", "Dostajesz plan jako krótkie nagranie wideo e-mailem: co zmieniamy, w jakiej kolejności i jak to wpłynie na zapytania. Możesz go przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
-  ["Oferta i krótka umowa", "Dopiero po akceptacji planu wysyłamy jedną ofertę z ceną, zakresem, harmonogramem i zasadami wyjścia.", "1–2 dni robocze od akceptacji planu"],
-  ["Wdrożenie", "Zbieramy dostępy, analizujemy dane, konfigurujemy nasz CRM, formularze i pomiar, ustalamy dzień startowy.", "ok. 7–10 dni roboczych"],
-  ["Start kampanii i pierwszy raport", "Uruchamiamy reklamy Meta i Google oraz obsługę każdego zapytania. Po ok. 30 dniach dostajesz pierwszy raport od reklamy do rezerwacji.", "ok. 30 dni do pierwszego raportu"],
+  ["Rozmowa diagnozująca", "Krótkie spotkanie online, bez prezentacji i długich briefów. Omawiamy cel sprzedażowy inwestycji i sprawdzamy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań.", "20–30 minut"],
+  ["Wstępny plan działań", "Dostajesz konkretny plan w formie krótkiego nagrania wideo na maila. Pokazujemy, co zmieniamy, w jakiej kolejności i jak wpłynie to na jakość leadów. Materiał możesz od razu przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
+  ["Oferta i prosta umowa", "Dopiero po akceptacji kierunku działań wysyłamy jedną przejrzystą ofertę. Zawiera wycenę, zakres prac, harmonogram oraz jasne warunki wypowiedzenia.", "1–2 dni robocze od akceptacji planu"],
+  ["Wdrożenie i konfiguracja", "Zbieramy dostępy, analizujemy dotychczasowe dane i układamy plan na 30/60/90 dni. Konfigurujemy formularze kwalifikujące, automatyzacje powiadomień oraz pełny pomiar konwersji, po czym zatwierdzamy datę startu.", "ok. 7–10 dni roboczych"],
+  ["Start kampanii i raport atrybucji", "Uruchamiamy kampanie Meta i Google Ads oraz automatyczny pierwszy kontakt z leadem. Co tydzień optymalizujemy budżet, a po 30 dniach dostarczamy pełny raport od kliknięcia do rezerwacji.", "pierwsze 30 dni"],
 ];
 
-const PRICE_NOTE = "Dokładną kwotę dla Twojej inwestycji podajemy w ofercie, po akceptacji planu pierwszych 30 dni.";
-const PRICE_IN = ["Plan pierwszych 30 dni", "Reklamy Meta i Google", "Obsługa zapytań w naszym CRM", "Raport od reklamy do rezerwacji", "Jeden opiekun", "Spotkanie miesięczne (online)"];
+const PRICE_NOTE = "Finalną wycenę dla Twojej inwestycji podajemy w ofercie, po diagnozie i akceptacji wstępnego planu działań.";
+const PRICE_IN = ["Plan wdrożeń na 30/60/90 dni", "Prowadzenie kampanii Meta Ads i Google Ads", "Kwalifikacja, scoring i automatyzacja pierwszego kontaktu", "Konfiguracja analityki i raport atrybucji do rezerwacji", "Dedykowany opiekun projektu", "Miesięczny przegląd KPI i wyników (online)"];
 const PRICE_EXTRA = [
-  ["Osobno", "Budżet reklamowy na Meta i Google, płacony platformom reklamowym. Wiadomości SMS do osób pytających o inwestycję: płacicie za faktycznie wysłane."],
-  ["Na życzenie", "Wizyty naszego zespołu na inwestycji (dzień startowy, wspólny przegląd): wycena osobno, wraz z dojazdem."],
+  ["Poza pakietem", "Budżet mediowy w Meta i Google rozliczacie bezpośrednio z platformami, na własnych kontach reklamowych. Bramka SMS do automatycznych powiadomień rozliczana jest według faktycznego zużycia."],
+  ["Opcje dodatkowe", "Wizyty naszego zespołu w biurze sprzedaży lub inwestycji (np. dzień startowy, warsztat z zespołem handlowym) wyceniamy indywidualnie."],
 ];
 // Kalkulator zwrotu w sekcji Cena. Wartości startowe są przykładowe (użytkownik wpisuje swoje).
 const ROI_FEE = 7500; // abonament netto / mies. (cena "od")
-// Wartości startowe potwierdzone przez Wiktora.
-const ROI_DEFAULTS = { price: 850000, margin: 30, budget: 16000, months: 3 };
+// Wartości startowe potwierdzone przez Wiktora (marża 20%, żeby założenia nie wyglądały na zawyżone).
+const ROI_DEFAULTS = { price: 850000, margin: 20, budget: 16000, months: 3 };
 
 const PRICE_TERMS = [
-  ["Czy się zwróci?", "Policzymy to na liczbach Waszej inwestycji w planie 30 dni: ile dodatkowo trzeba sprzedać lokali, żeby pakiet się zwrócił, przy wartości jednego lokalu u Was. Szybki szacunek zrobisz w kalkulatorze poniżej."],
+  ["Kiedy współpraca się zwraca?", "W deweloperce marża z jednego dodatkowego lokalu zazwyczaj wielokrotnie pokrywa kwartał abonamentu wraz z budżetem mediowym. Wpisz parametry swojej inwestycji poniżej i sprawdź swój próg zwrotu."],
 ];
 
 const COMPARE = [
-  ["Więcej ogłoszeń na portalach", "Więcej zapytań z tego samego źródła, konkurencja ceną za m², nikt nie pilnuje, co się dzieje po zapytaniu", "Reklamy Meta i Google plus obsługa każdego zapytania w naszym CRM: ocena, alert dla handlowca, SMS, follow-upy"],
-  ["Wzmocnienie własnego działu sprzedaży", "Dodatkowy handlowiec albo szkolenie, ale bez nowych zapytań", "Nie zmieniamy Waszego zespołu. Dostarczamy zapytania od osób z budżetem i pilnujemy, żeby handlowiec dostał je na czas"],
-  ["Zwykła agencja marketingowa lub freelancer", "Raport z kliknięć i kosztu leada, bez wiedzy o rynku pierwotnym i o tym, co dzieje się po kliknięciu", "Działamy tylko w nieruchomościach (ponad 200 firm z branży) i raportujemy aż do rezerwacji, nie tylko do leada"],
-  ["Marketingowiec na etat", "Stały koszt, długie wdrożenie, jedna osoba rzadko zna Meta, Google, lejki i automatyzacje", "Zespół i gotowe procesy od pierwszego dnia, jeden opiekun z odpowiedzią w 24 h"],
-  ["Nic nie zmieniać, poczekać", "Zero kosztu, ale tempo sprzedaży może samo nie wzrosnąć", "Plan 30 dni z diagnozą pokazuje, ile kosztuje zwlekanie i co zmienić najpierw"],
+  ["Większe wydatki na portale ogłoszeniowe", "Walka głównie ceną za m² obok inwestycji konkurencji. Brak kontroli nad jakością ruchu i dalszą ścieżką leada.", "Własny popyt z Meta i Google Ads połączony ze scoringiem, automatycznym SMS-em, alertem dla doradcy i sekwencją follow-upów."],
+  ["Rozbudowa działu sprzedaży", "Rosną koszty stałe zespołu, ale bez dopływu kwalifikowanych zapytań kalendarze handlowców nadal stoją puste.", "Pracujemy na Waszym obecnym zespole. Dostarczamy kwalifikowane leady i automatyzujemy pierwszy kontakt, zanim klient ostygnie."],
+  ["Ogólna agencja lub freelancer", "Raporty kończą się na kliknięciach i CPL. Brak znajomości specyfiki rynku pierwotnego i tego, co dzieje się po formularzu.", "100% specjalizacji w nieruchomościach (ponad 200 firm). Pełna atrybucja i raportowanie od reklamy aż do rezerwacji."],
+  ["Rekrutacja specjalisty performance in-house", "Wysoki koszt etatu i długie wdrożenie. Jedna osoba rzadko łączy Meta Ads, Google Ads, analitykę, strony i automatyzacje.", "Gotowy zespół i sprawdzone procesy od pierwszego tygodnia. Jeden dedykowany opiekun z odpowiedzią w 24h."],
+  ["Przeczekanie zastoju", "Pozorny brak wydatków. W praktyce to zamrożony kapitał, koszty finansowania inwestycji i uciekający harmonogram sprzedaży.", "Diagnoza lejka i plan 30/60/90 dni szybko wskażą wąskie gardła oraz realny koszt każdego miesiąca przestoju."],
 ];
 
 const FAQ = [
-  ["Ile kosztuje współpraca z agencją przy sprzedaży inwestycji deweloperskiej i za co płacę?", "Od 7 500 zł netto miesięcznie. Dokładną kwotę dla Twojej inwestycji podajemy w ofercie, po akceptacji planu pierwszych 30 dni. Osobno płacisz budżet reklamowy Meta i Google bezpośrednio platformom oraz SMS-y po faktycznie wysłanych. Wizyty na inwestycji są opcją za dodatkową opłatą."],
-  ["Czy gwarantujecie sprzedaż lokali?", "Nie obiecujemy liczby sprzedanych lokali, bo zależy od ceny, lokalizacji i pracy handlowców. Gwarantujemy przejrzystość: raport od reklamy do rezerwacji pokazuje, co działa, a gdy coś nie działa, mówimy to wprost."],
-  ["Jak szybko zobaczę pierwsze efekty?", "Po rozmowie diagnozującej dostajesz plan pierwszych 30 dni, po wdrożeniu startujemy z kampanią, a pierwszy raport masz po ok. 30 dniach od startu. Dokładne terminy podajemy w planie dla Twojej inwestycji."],
-  ["Czy musimy zmieniać nasz CRM i ile pracy spadnie na handlowców?", "Nie musisz zmieniać swojego CRM. Zapytania obsługujemy w naszym CRM i przekazujemy handlowcom z oceną i alertem. Handlowcy rozmawiają z osobami z realną szansą zakupu, a nie przepisują kontaktów ręcznie."],
-  ["Jak wygląda rezygnacja ze współpracy?", "Umowę zawieramy na minimum 3 miesiące. Po tym czasie możesz zrezygnować, a jeśli przedłużamy współpracę, obowiązuje miesięczny okres wypowiedzenia. Konta reklamowe i dane zostają u Ciebie, a kontakty z naszego CRM można wyeksportować."],
+  ["Co wchodzi w abonament i jakie są dodatkowe koszty?", "Abonament zaczyna się od 7 500 zł netto miesięcznie i obejmuje diagnozę lejka, plan 30/60/90 dni, prowadzenie kampanii Meta i Google Ads, kwalifikację zapytań, automatyzację oraz raportowanie do rezerwacji. Finalną wycenę podajemy w ofercie po akceptacji wstępnego planu działań. Osobno płacisz budżet reklamowy bezpośrednio do Meta i Google oraz koszt bramki SMS według faktycznego zużycia. Wizyty naszego zespołu na inwestycji wyceniamy indywidualnie."],
+  ["Czy gwarantujecie sprzedaż lokali?", "Nie obiecujemy konkretnej liczby sprzedanych mieszkań, bo wynik zależy również od produktu, ceny za m², lokalizacji i pracy biura sprzedaży. Gwarantujemy pełną przejrzystość: raport atrybucji od reklamy do rezerwacji pokazuje czarno na białym, co dowozi kupujących. Jeśli któryś element oferty lub procesu blokuje konwersję, mówimy o tym wprost i wskażemy konkretne zmiany."],
+  ["Jak szybko zobaczymy pierwsze efekty?", "Wstępny plan dostajesz do 3 dni roboczych po rozmowie diagnozującej, a samo wdrożenie (dostępy, analityka, kampanie i automatyzacje) zajmuje ok. 7–10 dni roboczych. Pierwsze kwalifikowane zapytania pojawiają się zazwyczaj już w pierwszym tygodniu emisji reklam. Pełny raport atrybucji od kliknięcia do rezerwacji otrzymujesz po 30 dniach od startu."],
+  ["Czy musimy zmieniać CRM i jak mocno angażuje to handlowców?", "Nie zmieniacie swojego systemu CRM. Pierwszą obsługę, scoring i automatyczne powiadomienia prowadzimy w naszej warstwie automatyzacji, a handlowcy dostają gotowy, oceniony kontakt z alertem, bez ręcznego przepisywania danych. Ich rola ogranicza się do kontaktu z zakwalifikowanym klientem i raportowania statusów spotkań."],
+  ["Na jak długo podpisujemy umowę i jak wygląda rezygnacja?", "Umowę zawieramy na minimum 3 miesiące, bo tyle potrzeba na rzetelne przetestowanie i optymalizację lejka. Po tym czasie możesz zakończyć współpracę bez dodatkowych zobowiązań, a przy jej przedłużeniu obowiązuje miesięczny okres wypowiedzenia. Konta reklamowe i dane historyczne należą wyłącznie do Ciebie, a pełną bazę kontaktów z naszego systemu eksportujemy i przekazujemy Ci w całości."],
 ];
 
 const ld = {
@@ -245,26 +248,26 @@ const html = `<!DOCTYPE html>
         <h1>${esc(H1)}</h1>
         <p class="lp-hero-lead">${esc(LEAD)}</p>
         <div class="lp-hero-actions">
-          <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów się na bezpłatną konsultację</a>
+          <a class="btn btn-primary btn-primary--lg" href="#zakres-wdrozenia">Sprawdź 6 filarów wdrożenia ↓</a>
         </div>
       </div>
       ${/* WIDEO - przywrócić po nagraniu: zamień kartę ze zdjęciem (figure niżej) na linię poniżej.
       `<div class="lp-hero-video" style="aspect-ratio: ${esc(HERO_VIDEO_RATIO)}">${heroVideo()}</div>` */ ""}
       <figure class="lp-hero-card">
         ${founderPicture("(max-width: 960px) 240px, 340px", true)}
-        <figcaption><strong>Wiktor Rataj</strong><span>Założyciel LTTT MEDIA</span><small>${esc(HERO_CARD_NOTE)}</small></figcaption>
+        <figcaption><strong>Wiktor Rataj</strong><span>CEO &amp; Founder LTTT MEDIA</span><small>${HERO_CARD_NOTE_HTML}</small></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section section--white" id="co-dostajesz">
+  <section class="section section--white" id="zakres-wdrozenia">
     <div class="container">
-      <div class="section-head section-head--left"><span class="eyebrow">Co konkretnie dostajesz</span><h2>Współpracując z nami zyskujesz</h2></div>
-      <div class="lp-deliv">${DELIV.map(([tag, ic, q, a]) => `
+      <div class="section-head section-head--left"><span class="eyebrow">Zakres wdrożenia</span><h2>Jak budujemy tempo sprzedaży</h2></div>
+      <div class="lp-deliv">${DELIV.map(([title, ic, sub, a]) => `
         <article class="lp-deliv-card">
           <span class="lp-deliv-icon">${icon(ic)}</span>
-          <p class="lp-deliv-tag">${esc(tag)}</p>
-          <h3>${esc(q)}</h3>
+          <h3 class="lp-deliv-tag">${esc(title)}</h3>
+          <p class="lp-deliv-sub">${esc(sub)}</p>
           <p class="lp-deliv-text">${esc(a)}</p>
         </article>`).join("")}
       </div>
@@ -276,11 +279,11 @@ const html = `<!DOCTYPE html>
       <div class="lp-who-head">
         <div>
           <span class="eyebrow">Dla kogo</span>
-          <h2>Dla deweloperów, którym tempo sprzedaży przestało rosnąć</h2>
+          <h2>Dla deweloperów, u których tempo sprzedaży wyhamowało</h2>
           <p class="lp-who-problem">${esc(FORWHO_PLUS)}</p>
         </div>
         <aside class="lp-who-fit">
-          <span class="lp-who-fit-label">Najlepiej pasujemy, dla</span>
+          <span class="lp-who-fit-label">Profil naszego klienta</span>
           <p>${esc(FORWHO_LEAD)}</p>
         </aside>
       </div>
@@ -294,8 +297,8 @@ const html = `<!DOCTYPE html>
   <section class="section section--white" id="jak-to-dziala">
     <div class="container lp-how">
       <div class="lp-how-head">
-        <div class="section-head section-head--left"><span class="eyebrow">Jak to działa</span><h2>Pięć kroków od pierwszej rozmowy do pierwszego raportu</h2></div>
-        <p class="lp-how-note"><span class="lp-how-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Po starcie spotykamy się raz w miesiącu, żeby omówić wyniki i plan na kolejny miesiąc. Wszystkie spotkania odbywają się online.</span></p>
+        <div class="section-head section-head--left"><span class="eyebrow">Proces współpracy</span><h2>5 kroków od diagnozy do pierwszych wyników</h2></div>
+        <p class="lp-how-note"><span class="lp-how-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Po starcie spotykamy się raz w miesiącu online. Omawiamy wyniki, koszt spotkań i priorytety na kolejny okres.</span></p>
       </div>
       <table class="lp-tl">
         <caption class="lp-sr">Kroki współpracy i czas trwania każdego z nich</caption>
@@ -319,11 +322,11 @@ const html = `<!DOCTYPE html>
         ${founderPicture("(max-width: 860px) 260px, 380px", false)}
       </div>
       <div class="lp-founder-text">
-        <div class="section-head section-head--left"><span class="eyebrow">Założyciel</span><h2>Kto za tym stoi</h2></div>
+        <div class="section-head section-head--left"><span class="eyebrow">Z kim będziesz rozmawiał</span><h2>Kto odpowiada za wynik</h2></div>
         <p class="lp-founder-name">Wiktor Rataj, założyciel LTTT MEDIA</p>
         ${FOUNDER_TEXT.map((t) => `<p>${esc(t)}</p>`).join("\n        ")}
         <ul class="lp-founder-tags">${FOUNDER_TAGS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów się na spotkanie</a>
+        <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów bezpłatną diagnozę</a>
       </div>
     </div>
   </section>
@@ -336,10 +339,10 @@ const html = `<!DOCTYPE html>
           <p class="lp-price-from">od</p>
           <p class="lp-price-amount">7 500 zł <span>netto / miesiąc</span></p>
           <p class="lp-price-note">${esc(PRICE_NOTE)}</p>
-          <a class="btn btn-primary btn-block lp-price-cta" href="#rozmowa">Umów się na spotkanie</a>
+          <a class="btn btn-primary btn-block lp-price-cta" href="#rozmowa">Umów bezpłatną diagnozę</a>
         </div>
         <div class="lp-price-in">
-          <h3>W cenie</h3>
+          <h3>W pakiecie</h3>
           <ul>${PRICE_IN.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>
         <div class="lp-price-extra">${PRICE_EXTRA.map(([t, d]) => `
@@ -353,44 +356,44 @@ const html = `<!DOCTYPE html>
         <div class="lp-roi-head">
           <span class="eyebrow">Kalkulator zwrotu</span>
           <h3>Ile lokali trzeba dodatkowo sprzedać, żeby współpraca się zwróciła?</h3>
-          <p>Wpisz liczby swojej inwestycji. Wartości startowe są przykładowe.</p>
+          <p>Wpisz parametry swojej inwestycji. Domyślne wartości są przykładowe.</p>
         </div>
         <div class="lp-roi-grid">
           <form class="lp-roi-form" id="roiForm" onsubmit="return false">
-            <label class="lp-roi-field"><span>Średnia cena lokalu</span><span class="lp-roi-input"><input type="number" id="roiPrice" min="0" step="10000" value="${ROI_DEFAULTS.price}" inputmode="numeric"><em>zł</em></span></label>
-            <label class="lp-roi-field"><span>Twoja marża na lokalu</span><span class="lp-roi-input"><input type="number" id="roiMargin" min="1" max="100" step="1" value="${ROI_DEFAULTS.margin}" inputmode="decimal"><em>%</em></span></label>
-            <label class="lp-roi-field"><span>Budżet reklamowy Meta i Google miesięcznie</span><span class="lp-roi-input"><input type="number" id="roiBudget" min="0" step="1000" value="${ROI_DEFAULTS.budget}" inputmode="numeric"><em>zł</em></span></label>
+            <label class="lp-roi-field"><span>Średnia cena lokalu</span><span class="lp-roi-input"><input type="text" id="roiPrice" value="${nbsp(ROI_DEFAULTS.price)}" inputmode="numeric" autocomplete="off" data-money><em>zł</em></span></label>
+            <label class="lp-roi-field"><span>Szacowana marża na lokalu</span><span class="lp-roi-input"><input type="number" id="roiMargin" min="0" max="100" step="1" value="${ROI_DEFAULTS.margin}" inputmode="decimal"><em>%</em></span></label>
+            <label class="lp-roi-field"><span>Miesięczny budżet mediowy (Meta + Google)</span><span class="lp-roi-input"><input type="text" id="roiBudget" value="${nbsp(ROI_DEFAULTS.budget)}" inputmode="numeric" autocomplete="off" data-money><em>zł</em></span></label>
             <label class="lp-roi-field"><span>Okres współpracy</span><span class="lp-roi-input"><input type="number" id="roiMonths" min="3" max="36" step="1" value="${ROI_DEFAULTS.months}" inputmode="numeric"><em>mies.</em></span></label>
-            <p class="lp-roi-fee">Abonament LTTT MEDIA: <strong>od ${String(ROI_FEE).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} zł netto / mies.</strong> (kalkulacja liczy kwotę startową)</p>
+            <p class="lp-roi-fee">W kalkulacji uwzględniamy stawkę bazową abonamentu (${nbsp(ROI_FEE)} zł netto / mies.)</p>
           </form>
           <div class="lp-roi-result" aria-live="polite">
             <p class="lp-roi-label">Wystarczy dodatkowo sprzedać</p>
             <p class="lp-roi-big"><span id="roiUnits">–</span></p>
-            <p class="lp-roi-sub" id="roiSub">w ciągu całego okresu współpracy, żeby koszt się zwrócił.</p>
+            <p class="lp-roi-sub" id="roiSub">w ciągu ${ROI_DEFAULTS.months} mies. współpracy, żeby pokryć abonament i budżet reklamowy.</p>
             <dl class="lp-roi-rows">
-              <div><dt>Łączny koszt (abonament + budżet)</dt><dd id="roiCost">–</dd></div>
-              <div><dt>Zysk z jednego lokalu</dt><dd id="roiProfit">–</dd></div>
-              <div class="lp-roi-net"><dt>Zysk po odjęciu kosztów <span id="roiNetFor"></span></dt><dd id="roiNet">–</dd></div>
-              <div><dt>Zwrot z inwestycji</dt><dd id="roiX">–</dd></div>
+              <div><dt>Łączny koszt (abonament + media)</dt><dd id="roiCost">–</dd></div>
+              <div><dt>Szacowana marża z 1 lokalu</dt><dd id="roiProfit">–</dd></div>
+              <div class="lp-roi-net"><dt>Nadwyżka po odjęciu kosztów <span id="roiNetFor"></span></dt><dd id="roiNet">–</dd></div>
+              <div><dt>Stosunek marży do kosztów</dt><dd id="roiX">–</dd></div>
             </dl>
-            <a class="btn btn-primary btn-block" href="#rozmowa">Policzmy to na Twojej inwestycji</a>
+            <a class="btn btn-primary btn-block" href="#rozmowa">Policzymy to dla Twojej inwestycji</a>
           </div>
         </div>
-        <p class="lp-roi-note">To kalkulacja, a nie gwarancja wyników. Na rozmowie diagnozującej liczymy to na danych Twojej inwestycji.</p>
+        <p class="lp-roi-note">Symulacja ma charakter orientacyjny i nie stanowi gwarancji wyników. Konkretne założenia kosztowe i cel sprzedażowy przeliczymy na rozmowie diagnozującej.</p>
       </div>
     </div>
   </section>
 
   <section class="section section--bg" id="dlaczego-my">
     <div class="container">
-      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Dlaczego my</span><h2>Czym różnimy się od konkurencji</h2></div>
+      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Porównanie opcji</span><h2>Co wybierasz, gdy sprzedaż zwalnia</h2></div>
       <table class="lp-cmp">
-        <thead><tr><th scope="col">Ich sposoby</th><th scope="col">Ich podejście</th><th scope="col" class="lp-cmp-ours">Nasze podejście <span>LTTT MEDIA</span></th></tr></thead>
+        <thead><tr><th scope="col">Alternatywa</th><th scope="col">Gdzie pojawia się limit</th><th scope="col" class="lp-cmp-ours">Nasze podejście (LTTT MEDIA)</th></tr></thead>
         <tbody>${COMPARE.map(([alt, theirs, ours]) => `
           <tr>
             <th scope="row">${esc(alt)}</th>
-            <td class="lp-cmp-theirs" data-label="Ich podejście">${esc(theirs)}</td>
-            <td class="lp-cmp-ours" data-label="Nasze podejście">${esc(ours)}</td>
+            <td class="lp-cmp-theirs" data-label="Gdzie pojawia się limit">${esc(theirs)}</td>
+            <td class="lp-cmp-ours" data-label="Nasze podejście (LTTT MEDIA)">${esc(ours)}</td>
           </tr>`).join("")}
         </tbody>
       </table>
@@ -431,12 +434,12 @@ const html = `<!DOCTYPE html>
   <section class="section section--navy" id="rozmowa">
     <div class="container lp-cta">
       <div class="lp-cta-left">
-        <span class="eyebrow eyebrow--light">Jak zacząć</span>
-        <h2>Jak zacząć? Umów <span class="lp-nowrap">20–30-minutową</span> rozmowę diagnozującą.</h2>
+        <span class="eyebrow eyebrow--light">Kolejny krok</span>
+        <h2>Sprawdźmy, gdzie uciekają rezerwacje</h2>
         <ol class="lp-cta-steps">
-          <li><span class="lp-cta-num" aria-hidden="true">1</span><div><strong>Krok 1.</strong> Wypełnij formularz albo zadzwoń: <a href="tel:+48511205230">+48 511 205 230</a>.</div></li>
-          <li><span class="lp-cta-num" aria-hidden="true">2</span><div><strong>Krok 2.</strong> Odpowiadamy w ciągu 24 godzin i ustalamy termin.</div></li>
-          <li><span class="lp-cta-num" aria-hidden="true">3</span><div><strong>Krok 3.</strong> Na rozmowie sprawdzamy, gdzie hamuje sprzedaż Twojej inwestycji. Potem dostajesz plan pierwszych 30 dni jako krótkie nagranie wideo.</div></li>
+          <li><span class="lp-cta-num" aria-hidden="true">1</span><div><strong>Wypełnij formularz</strong> obok albo zadzwoń bezpośrednio: <a href="tel:+48511205230">+48 511 205 230</a>.</div></li>
+          <li><span class="lp-cta-num" aria-hidden="true">2</span><div><strong>W ciągu 24 godzin</strong> wracamy z propozycją terminu krótkiej rozmowy online (20–30 min).</div></li>
+          <li><span class="lp-cta-num" aria-hidden="true">3</span><div><strong>Omówimy lejek Twojej inwestycji</strong> i wskażemy wąskie gardła. Do 3 dni roboczych dostajesz wstępny plan działań w formie krótkiego wideo.</div></li>
         </ol>
         <div class="lp-cta-contact">
           <a class="lp-cta-chip" href="tel:+48511205230"><span class="lp-cta-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Telefon</small>+48 511 205 230</span></a>
@@ -466,7 +469,7 @@ const html = `<!DOCTYPE html>
             data-cookie-consent-provider="auto"
             title="Formularz: rezerwacja rozmowy diagnozującej"></iframe>
         </div>
-        <p class="lp-form-note"><strong>Odpowiadamy w ciągu 24 godzin.</strong> Rozmowa jest bezpłatna i niczego nie zobowiązuje. Ofertę wysyłamy dopiero po akceptacji planu.</p>
+        <p class="lp-form-note">Rozmowa jest bezpłatna i do niczego nie zobowiązuje. Ofertę wysyłamy dopiero po akceptacji wstępnego planu działań.</p>
       </div>
     </div>
   </section>
@@ -484,25 +487,45 @@ const html = `<!DOCTYPE html>
 <script>
 (function () {
   var FEE = ${ROI_FEE};
+  var NB = "\\u00a0";
   var $ = function (id) { return document.getElementById(id); };
-  var zl = function (n) { return Math.round(n).toLocaleString("pl-PL") + " zł"; };
+  // Formatowanie: separator tysięcy = spacja niełamliwa (także dla liczb 4-cyfrowych, np. 7 500).
+  function group(n) { return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, NB); }
+  function zl(n) { return (n < 0 ? "−" : "") + group(Math.round(Math.abs(n))) + NB + "zł"; }
+  // Parsowanie pól: usuwa spacje i NBSP, przecinek traktuje jak kropkę; puste / błędne = 0.
+  function num(el) { var v = parseFloat(String(el.value).replace(/[\\s\\u00a0]/g, "").replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; }
   function units(n) { return n === 1 ? "1 lokal" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? n + " lokale" : n + " lokali"); }
+  // Pola kwotowe: formatowanie podczas wpisywania z zachowaniem pozycji kursora.
+  function formatMoney(el) {
+    var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var digitsBefore = el.value.slice(0, caret).replace(/\\D/g, "").length;
+    var digits = el.value.replace(/\\D/g, "").replace(/^0+(?=\\d)/, "").slice(0, 12);
+    var out = digits ? group(digits) : "";
+    if (out === el.value) return;
+    el.value = out;
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < digitsBefore) { if (/\\d/.test(out[pos])) seen++; pos++; }
+    if (document.activeElement === el) el.setSelectionRange(pos, pos);
+  }
   function calc() {
-    var price = +$("roiPrice").value || 0, margin = +$("roiMargin").value || 0, budget = +$("roiBudget").value || 0;
-    var months = Math.max(3, Math.round(+$("roiMonths").value || 3));
+    var price = num($("roiPrice")), margin = Math.min(100, num($("roiMargin"))), budget = num($("roiBudget"));
+    var months = Math.max(3, Math.round(num($("roiMonths")) || 3));
     var cost = (FEE + budget) * months, profit = price * margin / 100;
-    if (profit <= 0) { $("roiUnits").textContent = "–"; $("roiCost").textContent = zl(cost); ["roiProfit", "roiNet", "roiX"].forEach(function (i) { $(i).textContent = "–"; }); $("roiNetFor").textContent = ""; return; }
+    $("roiSub").textContent = "w ciągu " + months + " mies. współpracy, żeby pokryć abonament i budżet reklamowy.";
+    $("roiCost").textContent = zl(cost);
+    if (!(profit > 0)) { $("roiUnits").textContent = "–"; ["roiProfit", "roiNet", "roiX"].forEach(function (i) { $(i).textContent = "–"; }); $("roiNetFor").textContent = ""; return; }
     var n = Math.max(1, Math.ceil(cost / profit));
+    if (!isFinite(n) || n > 9999) { $("roiUnits").textContent = "–"; ["roiNet", "roiX"].forEach(function (i) { $(i).textContent = "–"; }); $("roiProfit").textContent = zl(profit); $("roiNetFor").textContent = ""; return; }
+    var gain = n * profit, x = gain / cost;
     $("roiUnits").textContent = units(n);
-    $("roiSub").textContent = "w ciągu " + months + " mies. współpracy, żeby koszt się zwrócił.";
-    var gain = n * profit, x = cost > 0 ? gain / cost : 0;
-    $("roiCost").textContent = zl(cost); $("roiProfit").textContent = zl(profit);
+    $("roiProfit").textContent = zl(profit);
     $("roiNetFor").textContent = "(z " + n + (n === 1 ? " lokalu" : " lokali") + ")";
     $("roiNet").textContent = "+" + zl(gain - cost);
-    $("roiX").textContent = cost > 0 ? x.toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " × koszt" : "–";
+    $("roiX").textContent = x.toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " × koszt";
   }
   var f = $("roiForm"); if (!f) return;
-  f.addEventListener("input", calc); calc();
+  f.addEventListener("input", function (e) { if (e.target && e.target.hasAttribute("data-money")) formatMoney(e.target); calc(); });
+  calc();
 })();
 // Header: cień po przewinięciu. Pływający przycisk: widoczny po przewinięciu hero,
 // ukryty przy sekcji z formularzem i gdy widać baner zgody (consent.js).
