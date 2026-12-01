@@ -323,7 +323,7 @@ const html = `<!DOCTYPE html>
       </div>
       <div class="lp-founder-text">
         <div class="section-head section-head--left"><span class="eyebrow">Z kim będziesz rozmawiał</span><h2>Kto odpowiada za wynik</h2></div>
-        <p class="lp-founder-name">Wiktor Rataj, założyciel LTTT MEDIA</p>
+        <p class="lp-founder-name">Wiktor Rataj, Founder &amp; Owner LTTT MEDIA</p>
         ${FOUNDER_TEXT.map((t) => `<p>${esc(t)}</p>`).join("\n        ")}
         <ul class="lp-founder-tags">${FOUNDER_TAGS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów bezpłatną diagnozę</a>
