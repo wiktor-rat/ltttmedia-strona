@@ -255,7 +255,7 @@ const html = `<!DOCTYPE html>
       `<div class="lp-hero-video" style="aspect-ratio: ${esc(HERO_VIDEO_RATIO)}">${heroVideo()}</div>` */ ""}
       <figure class="lp-hero-card">
         ${founderPicture("(max-width: 960px) 240px, 340px", true)}
-        <figcaption><strong>Wiktor Rataj</strong><span>CEO &amp; Founder LTTT MEDIA</span><small>${HERO_CARD_NOTE_HTML}</small></figcaption>
+        <figcaption><strong>Wiktor Rataj</strong><span>Founder &amp; Owner LTTT MEDIA</span><small>${HERO_CARD_NOTE_HTML}</small></figcaption>
       </figure>
     </div>
   </section>
