@@ -2074,3 +2074,22 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
   .lp-founder { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .lp-founder-photo { width: 260px; }
 }
+
+/* ---------- Landing: Marketing 3.0 (karty zakresu, formularz) ---------- */
+.lp-deliv-card h3.lp-deliv-tag { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.28; color: var(--navy); margin: 0 0 8px; letter-spacing: -0.01em; }
+.lp-deliv-sub { font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--blue); margin: 0 0 14px; }
+@media (min-width: 641px) {
+  @supports (grid-template-rows: subgrid) {
+    /* Karty w rzędzie: nagłówki, podtytuły i treść zaczynają się na tej samej wysokości. */
+    .lp-deliv-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+    .lp-deliv-card .lp-deliv-icon { align-self: start; }
+    .lp-deliv-card h3.lp-deliv-tag, .lp-deliv-sub { align-self: start; }
+    .lp-deliv-text { align-self: stretch; }
+  }
+}
+/* Formularz CRM: przycięcie ostatnich pikseli ramki (cień dolnej krawędzi formularza w iframe) i równy odstęp do notki. */
+.lp-crm-form { overflow: hidden; min-height: 560px; }
+.lp-crm-form iframe { margin-bottom: -20px; }
+.lp-form-card .lp-form-note { margin-top: 18px; padding-top: 0; border: 0; }
+.lp-hero-card figcaption small strong { font-family: inherit; font-size: inherit; font-weight: 700; color: var(--navy); }
+.lp-cta-steps a { white-space: nowrap; }
