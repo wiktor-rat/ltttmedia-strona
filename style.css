@@ -2098,3 +2098,7 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
 .ty-lead a { color: var(--blue-light); font-weight: 700; white-space: nowrap; }
 .ty-back { margin: 20px 0 0; text-align: center; }
 .ty-back a { color: var(--blue); font-weight: 700; }
+
+/* ---------- Landing: oś czasu na szarym tle (sekcja "Proces współpracy") ---------- */
+.section--bg .lp-tl-desc { background: var(--white); }
+.section--bg .lp-tl-num { box-shadow: 0 0 0 6px var(--bg), 0 6px 16px rgba(47, 95, 224, 0.3); }

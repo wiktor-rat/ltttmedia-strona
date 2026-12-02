@@ -264,21 +264,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="section section--white" id="zakres-wdrozenia">
-    <div class="container">
-      <div class="section-head section-head--left"><span class="eyebrow">Zakres wdrożenia</span><h2>Jak budujemy tempo sprzedaży</h2></div>
-      <div class="lp-deliv">${DELIV.map(([title, ic, sub, a]) => `
-        <article class="lp-deliv-card">
-          <span class="lp-deliv-icon">${icon(ic)}</span>
-          <h3 class="lp-deliv-tag">${esc(title)}</h3>
-          <p class="lp-deliv-sub">${esc(sub)}</p>
-          <p class="lp-deliv-text">${esc(a)}</p>
-        </article>`).join("")}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--bg" id="dla-kogo">
+  <section class="section section--white" id="dla-kogo">
     <div class="container">
       <div class="lp-who-head">
         <div>
@@ -298,7 +284,37 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="section section--white" id="jak-to-dziala">
+  <section class="section section--bg" id="zakres-wdrozenia">
+    <div class="container">
+      <div class="section-head section-head--left"><span class="eyebrow">Zakres wdrożenia</span><h2>Jak budujemy tempo sprzedaży</h2></div>
+      <div class="lp-deliv">${DELIV.map(([title, ic, sub, a]) => `
+        <article class="lp-deliv-card">
+          <span class="lp-deliv-icon">${icon(ic)}</span>
+          <h3 class="lp-deliv-tag">${esc(title)}</h3>
+          <p class="lp-deliv-sub">${esc(sub)}</p>
+          <p class="lp-deliv-text">${esc(a)}</p>
+        </article>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="dlaczego-my">
+    <div class="container">
+      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Porównanie opcji</span><h2>Co wybierasz, gdy sprzedaż zwalnia</h2></div>
+      <table class="lp-cmp">
+        <thead><tr><th scope="col">Alternatywa</th><th scope="col">Gdzie pojawia się limit</th><th scope="col" class="lp-cmp-ours">Nasze podejście (LTTT MEDIA)</th></tr></thead>
+        <tbody>${COMPARE.map(([alt, theirs, ours]) => `
+          <tr>
+            <th scope="row">${esc(alt)}</th>
+            <td class="lp-cmp-theirs" data-label="Gdzie pojawia się limit">${esc(theirs)}</td>
+            <td class="lp-cmp-ours" data-label="Nasze podejście (LTTT MEDIA)">${esc(ours)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--bg" id="jak-to-dziala">
     <div class="container lp-how">
       <div class="lp-how-head">
         <div class="section-head section-head--left"><span class="eyebrow">Proces współpracy</span><h2>5 kroków od diagnozy do pierwszych wyników</h2></div>
@@ -320,7 +336,7 @@ const html = `<!DOCTYPE html>
 
   <!-- TODO: case studies (min. 2: branża i kontekst, liczba przed, liczba po, czas, co zrobiliśmy) -->
 
-  <section class="section section--bg" id="zalozyciel">
+  <section class="section section--white" id="zalozyciel">
     <div class="container lp-founder">
       <div class="lp-founder-photo">
         ${founderPicture("(max-width: 860px) 260px, 380px", false)}
@@ -332,6 +348,30 @@ const html = `<!DOCTYPE html>
         <ul class="lp-founder-tags">${FOUNDER_TAGS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         <a class="btn btn-primary btn-primary--lg" href="#rozmowa">Umów bezpłatną diagnozę</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--bg" id="opinie">
+    <div class="container">
+      <div class="section-head section-head--left"><span class="eyebrow">Opinie</span><h2>Co mówią o nas klienci</h2></div>
+      <div class="carousel-wrap">
+        <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Poprzednia opinia" data-carousel-target="lpReviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <div class="carousel carousel--reviews" id="lpReviews">${REVIEWS.map((r) => {
+          const rating = Math.max(0, Math.min(5, r.rating || 0));
+          const ini = r.name.split(" ").filter(Boolean).map((x) => x[0]).slice(0, 2).join("");
+          return `
+          <article class="review-card">
+            <div class="review-card-head"><div class="review-avatar" aria-hidden="true">${esc(ini)}</div><div><div class="review-name">${esc(r.name)}</div><div class="review-company">${esc(r.company)}</div></div></div>
+            <div class="review-google-badge" aria-hidden="true">${GOOGLE_G_SVG}</div>
+            <div class="stars" aria-label="Ocena ${rating} na 5 gwiazdek">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</div>
+            <div class="review-date">${esc(r.date)}</div>
+            <p class="review-text">${esc(r.text)}</p>
+          </article>`;
+        }).join("")}
+        </div>
+        <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Następna opinia" data-carousel-target="lpReviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+      </div>
+      ${GOOGLE_REVIEWS_URL ? `<p class="lp-reviews-more"><a href="${esc(GOOGLE_REVIEWS_URL)}" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google →</a></p>` : ""}
     </div>
   </section>
 
@@ -388,50 +428,10 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="section section--bg" id="dlaczego-my">
-    <div class="container">
-      <div class="section-head section-head--left lp-cmp-head"><span class="eyebrow">Porównanie opcji</span><h2>Co wybierasz, gdy sprzedaż zwalnia</h2></div>
-      <table class="lp-cmp">
-        <thead><tr><th scope="col">Alternatywa</th><th scope="col">Gdzie pojawia się limit</th><th scope="col" class="lp-cmp-ours">Nasze podejście (LTTT MEDIA)</th></tr></thead>
-        <tbody>${COMPARE.map(([alt, theirs, ours]) => `
-          <tr>
-            <th scope="row">${esc(alt)}</th>
-            <td class="lp-cmp-theirs" data-label="Gdzie pojawia się limit">${esc(theirs)}</td>
-            <td class="lp-cmp-ours" data-label="Nasze podejście (LTTT MEDIA)">${esc(ours)}</td>
-          </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section section--white" id="faq">
+  <section class="section section--bg" id="faq">
     <div class="container lp-narrow">
       <div class="section-head section-head--left"><span class="eyebrow">FAQ</span><h2>Najczęstsze pytania deweloperów</h2></div>
       <div class="lp-faq">${FAQ.map(([q, a]) => `<details class="lp-faq-item"><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</div>
-    </div>
-  </section>
-
-  <section class="section section--bg" id="opinie">
-    <div class="container">
-      <div class="section-head section-head--left"><span class="eyebrow">Opinie</span><h2>Co mówią o nas klienci</h2></div>
-      <div class="carousel-wrap">
-        <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Poprzednia opinia" data-carousel-target="lpReviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-        <div class="carousel carousel--reviews" id="lpReviews">${REVIEWS.map((r) => {
-          const rating = Math.max(0, Math.min(5, r.rating || 0));
-          const ini = r.name.split(" ").filter(Boolean).map((x) => x[0]).slice(0, 2).join("");
-          return `
-          <article class="review-card">
-            <div class="review-card-head"><div class="review-avatar" aria-hidden="true">${esc(ini)}</div><div><div class="review-name">${esc(r.name)}</div><div class="review-company">${esc(r.company)}</div></div></div>
-            <div class="review-google-badge" aria-hidden="true">${GOOGLE_G_SVG}</div>
-            <div class="stars" aria-label="Ocena ${rating} na 5 gwiazdek">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</div>
-            <div class="review-date">${esc(r.date)}</div>
-            <p class="review-text">${esc(r.text)}</p>
-          </article>`;
-        }).join("")}
-        </div>
-        <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Następna opinia" data-carousel-target="lpReviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-      </div>
-      ${GOOGLE_REVIEWS_URL ? `<p class="lp-reviews-more"><a href="${esc(GOOGLE_REVIEWS_URL)}" target="_blank" rel="noopener">Zobacz wszystkie opinie w Google →</a></p>` : ""}
     </div>
   </section>
 
