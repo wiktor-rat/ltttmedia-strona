@@ -22,9 +22,11 @@
   var MARKETING_ENABLED = true;
   var WITH_MARKETING = MARKETING_ENABLED || !!META_PIXEL_ID;
 
-  var KEY = "lttt_consent_v3";
-  // Starsze zapisy: v2 powstawał, gdy baner nie pytał o marketing, więc bierzemy z niego tylko statystyki.
-  var OLD_KEYS = ["lttt_consent_v2", "lttt_cookie_consent"];
+  // v4: zakres zgody na statystyki rozszerzony o Microsoft Clarity (nagrania sesji),
+  // więc wszystkich pytamy jeszcze raz. Starsze zapisy nie są przenoszone, tylko kasowane przy zapisie nowej decyzji.
+  var KEY = "lttt_consent_v4";
+  // Starsze zapisy: kasowane przy zapisie nowej decyzji (nie są już odczytywane).
+  var OLD_KEYS = ["lttt_consent_v3", "lttt_consent_v2", "lttt_cookie_consent"];
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -40,11 +42,6 @@
     var v = null;
     try { v = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (v && typeof v === "object") return v;
-    var v2 = null, old = null;
-    try { v2 = JSON.parse(localStorage.getItem(OLD_KEYS[0])); } catch (e) {}
-    if (v2 && typeof v2.analytics === "boolean") return { analytics: v2.analytics };
-    try { old = localStorage.getItem(OLD_KEYS[1]); } catch (e) {}
-    if (old === "granted" || old === "denied") return { analytics: old === "granted" };
     return {};
   }
   function save(v) {
