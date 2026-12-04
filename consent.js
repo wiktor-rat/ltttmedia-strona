@@ -17,7 +17,7 @@
   var GTM_ID = "GTM-MW8FG9PM";
   // ID projektu Microsoft Clarity (Settings → Overview → Project ID, np. "abcd1234ef").
   // Puste = Clarity wyłączony. Ładuje się tylko po zgodzie na statystyki.
-  var CLARITY_ID = "";
+  var CLARITY_ID = "zntrqndiq8";
   // Baner pyta o zgodę marketingową (tagi reklamowe w GTM).
   var MARKETING_ENABLED = true;
   var WITH_MARKETING = MARKETING_ENABLED || !!META_PIXEL_ID;
