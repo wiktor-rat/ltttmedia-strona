@@ -488,6 +488,7 @@ const html = `<!DOCTYPE html>
   </div>
 </footer>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script src="/lp-tracking.js" defer></script>
 <script>
 (function () {
   var FEE = ${ROI_FEE};
@@ -567,8 +568,9 @@ document.querySelectorAll(".carousel-arrow").forEach(function (b) {
 
 // ---------- Strona podziękowania: /silnik-sprzedazy-inwestycji/dziekujemy/ ----------
 // Formularz w CRM ma po wysłaniu przekierowywać na ten adres. Wyświetlenie strony = lead.
-// Pomiar: zdarzenie "generate_lead" w dataLayer (dla GTM, raz na sesję, żeby odświeżenie nie dublowało leada)
+// Pomiar: zdarzenie "Lead" w dataLayer z /lp-tracking.js (atrybut data-lp-lead; localStorage blokuje duplikat w ciągu 30 min)
 // oraz data-meta-event="Lead" (consent.js wyśle je do Meta Pixela, jeśli w consent.js zostanie ustawione META_PIXEL_ID).
+// Na podstronie oferty /lp-tracking.js wysyła też Contact, Engaged_Visit i Calculator_Interaction.
 const URL_THANKS = `${URL_PAGE}dziekujemy/`;
 const THANKS_NEXT = [
   ["phone", "Do 24 godzin", "Propozycja terminu", "Wracamy telefonicznie lub e-mailem z propozycją terminu krótkiej rozmowy online (20–30 min)."],
@@ -592,18 +594,10 @@ const thanks = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<script>
-(function () {
-  // Lead: zdarzenie dla GTM, raz na sesję przeglądarki.
-  window.dataLayer = window.dataLayer || [];
-  var key = "lttt_lead_silnik", seen = false;
-  try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
-  if (!seen) window.dataLayer.push({ event: "generate_lead", lead_source: "silnik-sprzedazy-inwestycji", form_name: "Silnik Sprzedaży Inwestycji" });
-})();
-</script>
 <script src="/consent.js" defer></script>
+<script src="/lp-tracking.js" defer></script>
 </head>
-<body data-meta-event="Lead">
+<body data-meta-event="Lead" data-lp-lead>
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <div class="top-banner">${esc(TOP_BANNER)}</div>
 <header class="site-header lp-header">

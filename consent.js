@@ -1,5 +1,6 @@
 /* Zgoda na cookies: dwie osobne zgody (Consent Mode v2) + Google Tag Manager.
-   - Statystyki: Google Analytics 4 (ładowany bezpośrednio, dopiero po zgodzie)
+   - Statystyki: Google Analytics 4 i Microsoft Clarity (mapy kliknięć, nagrania sesji) –
+     oba ładowane bezpośrednio, dopiero po zgodzie na statystyki
    - Marketing: tagi reklamowe w GTM (np. Meta Pixel) – w GTM muszą wymagać zgody ad_storage
    Kolejność: consent default = denied → zapisana wcześniej zgoda (update) → GTM.
    GTM ładuje się na każdej stronie, ale tagi w nim respektują stan zgód.
@@ -14,6 +15,9 @@
   // Pixel docelowo konfigurowany w GTM, więc tu zostaje pusty.
   var META_PIXEL_ID = "";
   var GTM_ID = "GTM-MW8FG9PM";
+  // ID projektu Microsoft Clarity (Settings → Overview → Project ID, np. "abcd1234ef").
+  // Puste = Clarity wyłączony. Ładuje się tylko po zgodzie na statystyki.
+  var CLARITY_ID = "";
   // Baner pyta o zgodę marketingową (tagi reklamowe w GTM).
   var MARKETING_ENABLED = true;
   var WITH_MARKETING = MARKETING_ENABLED || !!META_PIXEL_ID;
@@ -82,6 +86,29 @@
     gtag("js", new Date());
     gtag("config", GA_ID);
   }
+  // ----- Microsoft Clarity (tylko po zgodzie na statystyki) -----
+  var clarityLoaded = false;
+  function loadClarity() {
+    if (!CLARITY_ID) return;
+    if (!clarityLoaded) {
+      clarityLoaded = true;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+    }
+  }
+  // Sygnał zgody dla Clarity (wymagany w EOG): statystyki = analytics_Storage, marketing = ad_Storage.
+  function clarityConsent(v) {
+    if (!CLARITY_ID || typeof window.clarity !== "function") return;
+    window.clarity("consentv2", {
+      analytics_Storage: v.analytics === true ? "granted" : "denied",
+      ad_Storage: v.marketing === true ? "granted" : "denied"
+    });
+  }
+  function denyClarity() {
+    if (!CLARITY_ID) return;
+    if (typeof window.clarity === "function") window.clarity("consent", false);
+    clearCookies(["_clck", "_clsk"]);
+  }
+
   function denyGA() {
     window["ga-disable-" + GA_ID] = true;
     gtag("consent", "update", { analytics_storage: "denied" });
@@ -116,8 +143,9 @@
   }
 
   function apply(v) {
-    if (v.analytics === true) loadGA(); else if (v.analytics === false) denyGA();
+    if (v.analytics === true) { loadGA(); loadClarity(); } else if (v.analytics === false) { denyGA(); denyClarity(); }
     if (v.marketing === true) grantMarketing(); else if (v.marketing === false) denyPixel();
+    if (v.analytics === true) clarityConsent(v);
   }
 
   // Zgoda zapisana przy poprzedniej wizycie trafia do dataLayer jeszcze przed GTM,
@@ -167,7 +195,8 @@
       '<a href="/#polityka-prywatnosci">Polityka prywatności</a></p>' +
       '<div class="cookie-settings"' + (openSettings ? "" : " hidden") + ">" +
       '<label class="cookie-option"><input type="checkbox" name="analytics"' + (v.analytics ? " checked" : "") + ">" +
-      "<span><strong>Statystyki</strong> Google Analytics: liczba odwiedzin, odwiedzane podstrony.</span></label>" +
+      "<span><strong>Statystyki</strong> Google Analytics: liczba odwiedzin, odwiedzane podstrony." +
+      (CLARITY_ID ? " Microsoft Clarity: mapy kliknięć i nagrania sesji (bez danych wpisywanych w formularze)." : "") + "</span></label>" +
       (withMarketing
         ? '<label class="cookie-option"><input type="checkbox" name="marketing"' + (v.marketing ? " checked" : "") + ">" +
           "<span><strong>Marketing</strong> Meta Pixel: pomiar skuteczności reklam na Facebooku i Instagramie oraz dopasowanie reklam do osób, które odwiedziły stronę.</span></label>"

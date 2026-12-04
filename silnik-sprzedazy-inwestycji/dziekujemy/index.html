@@ -15,18 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<script>
-(function () {
-  // Lead: zdarzenie dla GTM, raz na sesję przeglądarki.
-  window.dataLayer = window.dataLayer || [];
-  var key = "lttt_lead_silnik", seen = false;
-  try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
-  if (!seen) window.dataLayer.push({ event: "generate_lead", lead_source: "silnik-sprzedazy-inwestycji", form_name: "Silnik Sprzedaży Inwestycji" });
-})();
-</script>
 <script src="/consent.js" defer></script>
+<script src="/lp-tracking.js" defer></script>
 </head>
-<body data-meta-event="Lead">
+<body data-meta-event="Lead" data-lp-lead>
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <div class="top-banner">Partner w sprzedaży Twojej inwestycji</div>
 <header class="site-header lp-header">
