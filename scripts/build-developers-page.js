@@ -93,6 +93,12 @@ const STEPS = [
   ["Start kampanii i raport atrybucji", "Uruchamiamy kampanie Meta i Google Ads oraz automatyczny pierwszy kontakt z leadem. Co tydzień optymalizujemy budżet, a po 30 dniach dostarczamy pełny raport od kliknięcia do rezerwacji.", "pierwsze 30 dni"],
 ];
 
+const FREEPLAN_STEPS = [
+  ["check", "Krok 1", "Krótki formularz", "Podajesz podstawowe dane o inwestycji: lokalizację, liczbę lokali, etap sprzedaży i obecne działania. Sprawdzamy, czy możemy realnie pomóc. Odpowiadamy w 24 godziny."],
+  ["phone", "Krok 2", "Rozmowa online", "20–30 minut, bez prezentacji i długich briefów. Omawiamy cel sprzedażowy i sprawdzamy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań."],
+  ["video", "Krok 3", "Nagranie z planem", "Do 3 dni roboczych od rozmowy dostajesz na maila krótkie nagranie wideo z planem sprzedaży inwestycji na pierwsze 90 dni."],
+];
+
 const PRICE_NOTE = "Finalną wycenę dla Twojej inwestycji podajemy w ofercie, po diagnozie i akceptacji wstępnego planu działań.";
 const PRICE_IN = ["Plan wdrożeń na 30/60/90 dni", "Prowadzenie kampanii Meta Ads i Google Ads", "Kwalifikacja, scoring i automatyzacja pierwszego kontaktu", "Konfiguracja analityki i raport atrybucji do rezerwacji", "Dedykowany opiekun projektu", "Miesięczny przegląd KPI i wyników (online)"];
 const PRICE_EXTRA = [
@@ -281,6 +287,24 @@ const html = `<!DOCTYPE html>
         <h3>Dla kogo to nie jest</h3>
         <ul>${NOTFOR.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="bezplatny-plan">
+    <div class="container">
+      <div class="section-head section-head--left"><span class="eyebrow">Bezpłatny plan sprzedaży inwestycji</span><h2>Zacznij od bezpłatnego planu sprzedaży inwestycji</h2></div>
+      <p class="lp-who-problem">Zanim cokolwiek podpiszesz, pokazujemy Ci, co blokuje rezerwacje i co zrobilibyśmy w pierwszych 90 dniach. Plan dostajesz w formie krótkiego nagrania wideo na maila. Możesz od razu przesłać go zarządowi albo wdrożyć na własną rękę. To nie jest prezentacja sprzedażowa ani zobowiązanie: ofertę wysyłamy dopiero wtedy, gdy plan Ci się spodoba.</p>
+      <ol class="wb-steps wb-steps--3">${FREEPLAN_STEPS.map(([ic, when, t, d]) => `
+        <li class="wb-step">
+          <div class="wb-step-marker"><span class="wb-step-icon">${icon(ic)}</span></div>
+          <div class="wb-step-body">
+            <p class="wb-step-num">${esc(when)}</p>
+            <h3>${esc(t)}</h3>
+            <p>${esc(d)}</p>
+          </div>
+        </li>`).join("")}
+      </ol>
+      <p class="lp-freeplan-cta"><a class="btn btn-primary btn-primary--lg" href="#rozmowa">Odbierz bezpłatny plan sprzedaży inwestycji</a></p>
     </div>
   </section>
 
