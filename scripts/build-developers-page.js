@@ -86,11 +86,11 @@ const ICONS = {
 const icon = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
 const STEPS = [
-  ["Rozmowa o planie sprzedaży", "Krótkie spotkanie online, bez prezentacji i długich briefów. Omawiamy cel sprzedażowy inwestycji i sprawdzamy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań.", "20–30 minut"],
-  ["Wstępny plan działań", "Dostajesz konkretny plan w formie krótkiego nagrania wideo na maila. Pokazujemy, co zmieniamy, w jakiej kolejności i jak wpłynie to na jakość leadów. Materiał możesz od razu przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
-  ["Oferta i prosta umowa", "Dopiero po akceptacji kierunku działań wysyłamy jedną przejrzystą ofertę. Zawiera wycenę, zakres prac, harmonogram oraz jasne warunki wypowiedzenia.", "1–2 dni robocze od akceptacji planu"],
-  ["Wdrożenie i konfiguracja", "Zbieramy dostępy, analizujemy dotychczasowe dane i układamy plan działań na pierwsze 90 dni. Konfigurujemy formularze kwalifikujące, automatyzacje powiadomień oraz pełny pomiar konwersji, po czym zatwierdzamy datę startu.", "ok. 7–10 dni roboczych"],
-  ["Start kampanii i raport atrybucji", "Uruchamiamy kampanie Meta i Google Ads oraz automatyczny pierwszy kontakt z leadem. Co tydzień optymalizujemy budżet, a po 30 dniach dostarczamy pełny raport od kliknięcia do rezerwacji.", "pierwsze 30 dni"],
+  ["Zgłoszenie i kwalifikacja", "Wypełniasz krótki formularz o inwestycji: lokalizacja, liczba lokali, etap sprzedaży, obecne działania. Sprawdzamy, czy możemy realnie pomóc. Nie pracujemy z każdą inwestycją.", "odpowiedź w 24 godziny"],
+  ["Rozmowa o inwestycji", "Krótkie spotkanie online, bez prezentacji i długich briefów. Omawiamy cel sprzedażowy i sprawdzamy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań.", "20–30 minut"],
+  ["Bezpłatny plan sprzedaży inwestycji", "Dostajesz plan na pierwsze 90 dni w formie krótkiego nagrania wideo na maila. Pokazujemy, co zmieniamy, w jakiej kolejności i jak wpłynie to na jakość leadów. Materiał możesz od razu przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
+  ["Oferta i prosta umowa", "Dopiero po akceptacji planu wysyłamy jedną przejrzystą ofertę. Zawiera wycenę, zakres prac, harmonogram oraz jasne warunki wypowiedzenia.", "1–2 dni robocze od akceptacji planu"],
+  ["Wdrożenie i start kampanii", "Zbieramy dostępy, konfigurujemy formularze kwalifikujące, automatyzacje powiadomień i pełny pomiar konwersji, po czym uruchamiamy kampanie Meta i Google Ads. Po 30 dniach dostajesz raport od kliknięcia do rezerwacji.", "start po ok. 7–10 dniach roboczych"],
 ];
 
 const PRICE_NOTE = "Finalną wycenę dla Twojej inwestycji podajemy w ofercie, po rozmowie i akceptacji wstępnego planu działań.";
@@ -317,7 +317,7 @@ const html = `<!DOCTYPE html>
   <section class="section section--bg" id="jak-to-dziala">
     <div class="container lp-how">
       <div class="lp-how-head">
-        <div class="section-head section-head--left"><span class="eyebrow">Proces współpracy</span><h2>5 kroków od planu do pierwszych wyników</h2></div>
+        <div class="section-head section-head--left"><span class="eyebrow">Proces współpracy</span><h2>5 kroków od zgłoszenia do pierwszych wyników</h2></div>
         <p class="lp-how-note"><span class="lp-how-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>Po starcie spotykamy się raz w miesiącu online. Omawiamy wyniki, koszt spotkań i priorytety na kolejny okres.</span></p>
       </div>
       <table class="lp-tl">
