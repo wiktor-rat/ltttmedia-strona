@@ -154,7 +154,7 @@ ${extra || ""}
 </head>`;
 
 const header = (cta) => `<a class="skip-link" href="#main">Przejdź do treści</a>
-<div class="top-banner">Bezpłatny dostęp do nagrania · webinar z ${esc(WEBINAR_DATE_LABEL)}</div>
+<div class="top-banner">Odbierz dostęp do nagrania + pakiet bonusowy · bezpłatnie</div>
 <header class="site-header lp-header">
   <div class="container">
     <a href="#" class="logo" aria-label="LTTT MEDIA">
@@ -181,16 +181,16 @@ ${header(`<a href="#dostep" class="btn btn-primary">Odbierz dostęp →</a>`)}
   <section class="section--navy subhero lp-hero">
     <div class="container lp-hero-grid">
       <div class="lp-hero-text">
-        <span class="eyebrow eyebrow--light">Nagranie spotkania z ekspertem · dla deweloperów z 80+ lokali</span>
+        <span class="eyebrow eyebrow--light">Nagranie + bonus · dla deweloperów z 80+ lokali</span>
         <h1>${esc(TITLE_PAGE)}</h1>
         <p class="lp-hero-lead">${esc(LEAD)}</p>
-        <p class="lp-hero-price">webinar z ${esc(WEBINAR_DATE_LABEL)} · dostęp bezpłatnie za podanie e-maila</p>
+        <p class="lp-hero-price">webinar z ${esc(WEBINAR_DATE_LABEL)} · nagranie + pakiet bonusowy (PDF) · bezpłatnie za podanie e-maila</p>
         <p class="wb-hero-q">${esc(HERO_Q)} <span>${esc(HERO_Q_ACCENT)}</span></p>
       </div>
       <div class="lp-form-card" id="dostep">
-        <h2 class="lp-form-title">Odbierz dostęp do nagrania</h2>
+        <h2 class="lp-form-title">Odbierz dostęp do nagrania + bonus</h2>
         ${formBlock()}
-        <p class="lp-form-note">Link do nagrania i pakiet bonusowy wyślemy na podany adres e-mail.</p>
+        <p class="lp-form-note">Link do nagrania oraz pakiet bonusowy (PDF) wyślemy na podany adres e-mail.</p>
       </div>
     </div>
   </section>
@@ -239,8 +239,8 @@ ${header(`<a href="#dostep" class="btn btn-primary">Odbierz dostęp →</a>`)}
 
   <section class="section section--navy">
     <div class="container lp-narrow" style="text-align:center">
-      <h2>Odbierz dostęp do nagrania</h2>
-      <p class="lp-hero-lead" style="margin:16px auto 24px">Podaj e-mail, a link wyślemy od razu.</p>
+      <h2>Odbierz dostęp do nagrania + bonus</h2>
+      <p class="lp-hero-lead" style="margin:16px auto 24px">Podaj e-mail, a wyślemy link do nagrania i pakiet bonusowy ze skryptami (PDF).</p>
       <a class="btn btn-primary btn-primary--lg" href="#dostep">Odbierz dostęp</a>
     </div>
   </section>
