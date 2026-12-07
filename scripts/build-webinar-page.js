@@ -184,7 +184,7 @@ ${header(`<a href="#dostep" class="btn btn-primary">Odbierz dostęp →</a>`)}
         <span class="eyebrow eyebrow--light">Nagranie + bonus · dla deweloperów z 80+ lokali</span>
         <h1>${esc(TITLE_PAGE)}</h1>
         <p class="lp-hero-lead">${esc(LEAD)}</p>
-        <p class="lp-hero-price">webinar z ${esc(WEBINAR_DATE_LABEL)} · nagranie + pakiet bonusowy (PDF) · bezpłatnie za podanie e-maila</p>
+        <p class="lp-hero-price">webinar z ${esc(WEBINAR_DATE_LABEL)} · nagranie + pakiet bonusowy (PDF)</p>
         <p class="wb-hero-q">${esc(HERO_Q)} <span>${esc(HERO_Q_ACCENT)}</span></p>
       </div>
       <div class="lp-form-card" id="dostep">
