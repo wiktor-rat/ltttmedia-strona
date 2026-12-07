@@ -1,4 +1,4 @@
-// Generuje stronę zapisu na webinar: /webinar-domknij-2026/ oraz stronę po zapisie /webinar-domknij-2026/dziekujemy/
+// Generuje stronę odbioru dostępu do nagrania webinaru (evergreen): /webinar-domknij-2026/ oraz stronę po zapisie /webinar-domknij-2026/dziekujemy/
 // Uruchom: node scripts/build-webinar-page.js
 // Treści edytuj w stałych na górze pliku. NIE edytuj ręcznie wygenerowanych plików index.html.
 const fs = require("fs");
@@ -11,27 +11,28 @@ const URL_THANKS = `${URL_PAGE}dziekujemy/`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ===== USTAWIENIA DO UZUPEŁNIENIA =====
-// ID formularza z CRM (GoHighLevel): wklej ID z kodu osadzenia (…/widget/form/<ID>). Puste = strona pokaże telefon zamiast formularza.
+// ID formularza z CRM (GoHighLevel) do odbioru nagrania (…/widget/form/<ID>). Puste = strona pokaże telefon zamiast formularza.
+// UWAGA: ten formularz musi uruchamiać workflow z mailem z linkiem do nagrania i pakietem bonusowym (nie workflow zapisu na transmisję z 3.12).
+// Jeśli utworzysz nowy formularz, podmień tu ID, FORM_NAME i FORM_HEIGHT z jego kodu osadzenia.
 const WEBINAR_FORM_ID = "FKaCnZv9rd6orNCFerGI";
-// Link do transmisji na YouTube (niepubliczny). Używany tylko na stronie "dziękujemy", jeśli podany.
+// Link do nagrania na YouTube (niepubliczny). Zostaw puste: link do nagrania wysyłamy mailem (dostęp za podanie e-maila).
+// Jeśli podany, pojawi się jako przycisk na stronie "dziękujemy" (wtedy dostęp nie wymaga e-maila).
 const LIVE_URL = "";
 
 // ===== TREŚĆ =====
-const EVENT_ISO_START = "20261203T180000Z"; // czwartek 3.12.2026, 19:00 czasu polskiego (CET = UTC+1)
-const EVENT_ISO_END = "20261203T190000Z";
-const EVENT_DATE_LABEL = "czwartek 3.12.2026, godz. 19:00";
+const WEBINAR_DATE_LABEL = "3.12.2026"; // data, kiedy webinar odbył się na żywo
 const TITLE_PAGE = "Domknij 2026 w 4 krokach: jak wrócić do bazy zapytań i zamienić ją w rezerwacje";
-const TITLE = "Webinar dla deweloperów: Domknij 2026 w 4 krokach | LTTT MEDIA";
-const DESC = "Bezpłatny webinar na żywo dla deweloperów mieszkaniowych, 3.12.2026 o 19:00. 4 kroki, jak wrócić do bazy zapytań i zamienić ją w rezerwacje przed końcem roku.";
+const TITLE = "Nagranie webinaru dla deweloperów: Domknij 2026 w 4 krokach | LTTT MEDIA";
+const DESC = "Bezpłatny dostęp do nagrania spotkania z ekspertem dla deweloperów mieszkaniowych. 4 kroki, jak wrócić do bazy zapytań i zamienić ją w rezerwacje. Podaj e-mail, a link wyślemy od razu.";
 // Pytanie w hero (pod datą). HERO_Q_ACCENT = końcówka wyróżniona kolorem.
 const HERO_Q = "Jak domknąć otwarte leady w CRM";
 const HERO_Q_ACCENT = "przed końcem 2026?";
-const LEAD = "Bezpłatny webinar na żywo dla deweloperów z własnym działem sprzedaży. Dostaniesz plan na ostatnie tygodnie roku: jak przejrzeć zapytania z ostatnich miesięcy, do kogo zadzwonić w pierwszej kolejności i jak sprawdzić, które działania faktycznie kończą się rezerwacją.";
+const LEAD = "Bezpłatne nagranie webinaru dla deweloperów z własnym działem sprzedaży. Dostaniesz plan na ostatnie tygodnie roku: jak przejrzeć zapytania z ostatnich miesięcy, do kogo zadzwonić w pierwszej kolejności i jak sprawdzić, które działania faktycznie kończą się rezerwacją.";
 
 // Sekcja „O wydarzeniu”: akapity przed listą, punkty listy, akapity po liście
 const ABOUT_INTRO = [
   "Koniec roku to ostatni moment, żeby poprawić wynik sprzedaży inwestycji w 2026. Większość deweloperów szuka go w nowych reklamach. Tymczasem w bazie zapytań z ostatnich miesięcy leżą osoby, które już pytały o mieszkanie, a nikt do nich nie wrócił albo wrócił za późno.",
-  "Wiktor Rataj pokaże w czterech krokach, jak wrócić do tej bazy i zamienić ją w rezerwacje przed końcem roku. Powie między innymi o tym:",
+  "Wiktor Rataj pokazuje w czterech krokach, jak wrócić do tej bazy i zamienić ją w rezerwacje przed końcem roku. Mówi między innymi o tym:",
 ];
 const ABOUT_POINTS = [
   "jak w ciągu jednego-dwóch dni zebrać zapytania z ostatnich 6 miesięcy w jednym miejscu i zobaczyć, do ilu z nich nikt nie wrócił,",
@@ -40,17 +41,17 @@ const ABOUT_POINTS = [
   "jak domknąć spotkania i rezerwacje oraz mierzyć, które źródło zapytań naprawdę sprzedało.",
 ];
 const ABOUT_OUTRO = [
-  "Na końcu kilka minut o tym, jak LTTT MEDIA może pomóc, jeśli będziesz chciał, oraz czas na pytania na czacie.",
-  "Webinar jest dla dyrektorów sprzedaży i marketingu oraz zarządów deweloperów, którzy chcą wykorzystać ostatnią szansę w tym roku na domknięcie sprzedaży z zapytań, które już mają w bazie.",
+  "Na końcu kilka minut o tym, jak LTTT MEDIA może pomóc, jeśli będziesz chciał.",
+  "Nagranie jest dla dyrektorów sprzedaży i marketingu oraz zarządów deweloperów, którzy chcą wykorzystać ostatnią szansę w tym roku na domknięcie sprzedaży z zapytań, które już mają w bazie.",
 ];
 
 // FAQ (te same teksty trafiają do JSON-LD FAQPage)
 const FAQ = [
-  ["Czy to będzie godzina sprzedaży Waszej agencji?", "Nie. Ok. 45 minut to konkrety, które możesz wdrożyć sam, bez nas. Na końcu jest kilka minut o tym, jak możemy pomóc, bez żadnych zobowiązań."],
-  ["Gdzie odbędzie się webinar?", "Na żywo na YouTube. Link dostaniesz w e-mailu po zapisie i w przypomnieniach, nie musisz niczego instalować ani się logować."],
-  ["Czy podczas webinaru będzie można zadać pytanie?", "Tak, na czacie w trakcie transmisji. Na końcu odpowiem na pytania. Jeśli chcesz zapytać o coś wcześniej, napisz na kontakt@ltttmedia.pl lub zadzwoń: +48 511 205 230."],
-  ["Na co mogę liczyć po webinarze?", "Pokażę, jak wdrożyć każdy z czterech kroków. Po webinarze napisz na kontakt@ltttmedia.pl, a wyślę Ci checklistę w PDF i wzory wiadomości."],
-  ["Czy mogę zaprosić dyrektora sprzedaży lub handlowców?", "Tak, webinar jest bezpłatny. Każdy powinien zapisać się własnym adresem e-mail, żeby dostać link i przypomnienia."],
+  ["Czy to będzie godzina sprzedaży Waszej agencji?", "Nie. To konkrety, które możesz wdrożyć sam, bez nas. Na końcu jest kilka minut o tym, jak możemy pomóc, bez żadnych zobowiązań."],
+  ["Gdzie obejrzę nagranie?", "Link do nagrania dostaniesz e-mailem zaraz po podaniu adresu. Nagranie oglądasz na YouTube, nie musisz niczego instalować ani się logować."],
+  ["Czy mogę zadać pytanie po obejrzeniu nagrania?", "Tak. Napisz na kontakt@ltttmedia.pl lub zadzwoń: +48 511 205 230."],
+  ["Co jeszcze dostanę poza nagraniem?", "W tej samej wiadomości dostaniesz pakiet bonusowy w PDF: skrypty rozmów, wzory wiadomości i checklisty, które możesz od razu wdrożyć w swoim dziale sprzedaży."],
+  ["Czy mogę przekazać nagranie dyrektorowi sprzedaży lub handlowcom?", "Tak, dostęp jest bezpłatny. Każdy powinien odebrać go własnym adresem e-mail, żeby dostać link i pakiet bonusowy."],
 ];
 
 // Sekcja prowadzącego
@@ -99,27 +100,22 @@ const formBlock = () => WEBINAR_FORM_ID
             data-form-id="${WEBINAR_FORM_ID}"
             data-cookie-consent="true"
             data-cookie-consent-provider="auto"
-            title="Formularz zapisu na webinar"></iframe>
+            title="Formularz odbioru dostępu do nagrania"></iframe>
         </div>`
-  : `<p class="lp-form-note"><strong>Formularz zostanie uruchomiony wkrótce.</strong> Zapisz się telefonicznie: <a href="tel:+48511205230">+48 511 205 230</a> albo e-mailem: <a href="mailto:kontakt@ltttmedia.pl">kontakt@ltttmedia.pl</a>.</p>`;
+  : `<p class="lp-form-note"><strong>Formularz zostanie uruchomiony wkrótce.</strong> Odbierz dostęp telefonicznie: <a href="tel:+48511205230">+48 511 205 230</a> albo e-mailem: <a href="mailto:kontakt@ltttmedia.pl">kontakt@ltttmedia.pl</a>.</p>`;
 
 const ld = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Event",
+      "@type": "WebPage",
       name: TITLE_PAGE,
       description: DESC,
-      startDate: "2026-12-03T19:00:00+01:00",
-      endDate: "2026-12-03T20:00:00+01:00",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-      location: { "@type": "VirtualLocation", url: URL_PAGE },
-      isAccessibleForFree: true,
-      inLanguage: "pl",
-      organizer: { "@type": "Organization", name: "LTTT MEDIA", url: SITE + "/" },
-      performer: { "@type": "Person", name: HOST_NAME, jobTitle: HOST_ROLE, image: SITE + HOST_PHOTO + ".jpg" },
       url: URL_PAGE,
+      inLanguage: "pl",
+      isAccessibleForFree: true,
+      publisher: { "@type": "Organization", name: "LTTT MEDIA", url: SITE + "/" },
+      about: { "@type": "Person", name: HOST_NAME, jobTitle: HOST_ROLE, image: SITE + HOST_PHOTO + ".jpg" },
     },
     {
       "@type": "FAQPage",
@@ -158,7 +154,7 @@ ${extra || ""}
 </head>`;
 
 const header = (cta) => `<a class="skip-link" href="#main">Przejdź do treści</a>
-<div class="top-banner">Bezpłatny webinar na żywo · ${esc(EVENT_DATE_LABEL)}</div>
+<div class="top-banner">Bezpłatny dostęp do nagrania · webinar z ${esc(WEBINAR_DATE_LABEL)}</div>
 <header class="site-header lp-header">
   <div class="container">
     <a href="#" class="logo" aria-label="LTTT MEDIA">
@@ -180,21 +176,21 @@ const footer = `<footer class="site-footer">
 const page = `${head(TITLE, DESC, URL_PAGE, "index, follow, max-image-preview:large", `<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>`)}
 <body>
-${header(`<a href="#zapis" class="btn btn-primary">Zapisz się →</a>`)}
+${header(`<a href="#dostep" class="btn btn-primary">Odbierz dostęp →</a>`)}
 <main id="main">
   <section class="section--navy subhero lp-hero">
     <div class="container lp-hero-grid">
       <div class="lp-hero-text">
-        <span class="eyebrow eyebrow--light">Bezpłatny webinar na żywo dla deweloperów z 80+ lokali</span>
+        <span class="eyebrow eyebrow--light">Nagranie spotkania z ekspertem · dla deweloperów z 80+ lokali</span>
         <h1>${esc(TITLE_PAGE)}</h1>
         <p class="lp-hero-lead">${esc(LEAD)}</p>
-        <p class="lp-hero-price">${esc(EVENT_DATE_LABEL)} · bezpłatnie</p>
+        <p class="lp-hero-price">webinar z ${esc(WEBINAR_DATE_LABEL)} · dostęp bezpłatnie za podanie e-maila</p>
         <p class="wb-hero-q">${esc(HERO_Q)} <span>${esc(HERO_Q_ACCENT)}</span></p>
       </div>
-      <div class="lp-form-card" id="zapis">
-        <h2 class="lp-form-title">Zapisz się na webinar</h2>
+      <div class="lp-form-card" id="dostep">
+        <h2 class="lp-form-title">Odbierz dostęp do nagrania</h2>
         ${formBlock()}
-        <p class="lp-form-note">Dostaniesz potwierdzenie e-mailem oraz link do transmisji.</p>
+        <p class="lp-form-note">Link do nagrania i pakiet bonusowy wyślemy na podany adres e-mail.</p>
       </div>
     </div>
   </section>
@@ -202,7 +198,7 @@ ${header(`<a href="#zapis" class="btn btn-primary">Zapisz się →</a>`)}
   <section class="section section--bg" id="o-wydarzeniu">
     <div class="container wb-about">
       <div class="wb-about-head">
-        <div class="section-head section-head--left"><h2>O wydarzeniu</h2></div>
+        <div class="section-head section-head--left"><h2>O czym jest nagranie</h2></div>
         <p class="wb-about-lead">${esc(ABOUT_INTRO[0])}</p>
       </div>
       <div class="wb-about-body">
@@ -243,9 +239,9 @@ ${header(`<a href="#zapis" class="btn btn-primary">Zapisz się →</a>`)}
 
   <section class="section section--navy">
     <div class="container lp-narrow" style="text-align:center">
-      <h2>Zarezerwuj miejsce na ${esc(EVENT_DATE_LABEL)}</h2>
-      <p class="lp-hero-lead" style="margin:16px auto 24px">Zapis trwa mniej niż minutę.</p>
-      <a class="btn btn-primary btn-primary--lg" href="#zapis">Zapisz się na webinar</a>
+      <h2>Odbierz dostęp do nagrania</h2>
+      <p class="lp-hero-lead" style="margin:16px auto 24px">Podaj e-mail, a link wyślemy od razu.</p>
+      <a class="btn btn-primary btn-primary--lg" href="#dostep">Odbierz dostęp</a>
     </div>
   </section>
 </main>
@@ -255,52 +251,24 @@ ${WEBINAR_FORM_ID ? '<script src="https://link.msgsndr.com/js/form_embed.js"></s
 </html>
 `;
 
-const CAL_DETAILS = "Bezpłatny webinar na żywo LTTT MEDIA. Link do transmisji dostaniesz e-mailem i SMS-em.";
-const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Webinar: " + TITLE_PAGE) +
-  "&dates=" + EVENT_ISO_START + "/" + EVENT_ISO_END + "&details=" + encodeURIComponent(CAL_DETAILS) + "&ctz=Europe/Warsaw";
-// Plik .ics dla Outlooka i kalendarza Apple
-const icsEsc = (t) => String(t).replace(/\\/g, "\\\\").replace(/[,;]/g, (m) => "\\" + m);
-// Zawijanie linii do 75 bajtów (RFC 5545)
-const icsFold = (line) => {
-  const out = []; let cur = ""; let len = 0;
-  for (const ch of line) {
-    const b = Buffer.byteLength(ch);
-    if (len + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; len = 0; }
-    cur += ch; len += b;
-  }
-  out.push(cur);
-  return out.join("\r\n ");
-};
-const ICS = [
-  "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LTTT MEDIA//Webinar//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-  "BEGIN:VEVENT",
-  `UID:${SLUG}@ltttmedia.pl`, "DTSTAMP:20261124T000000Z",
-  `DTSTART:${EVENT_ISO_START}`, `DTEND:${EVENT_ISO_END}`,
-  `SUMMARY:${icsEsc("Webinar: " + TITLE_PAGE)}`,
-  `DESCRIPTION:${icsEsc(CAL_DETAILS)}`,
-  `URL:${URL_PAGE}`,
-  "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Webinar LTTT MEDIA za 30 minut", "END:VALARM",
-  "END:VEVENT", "END:VCALENDAR", "",
-].map(icsFold).join("\r\n");
-
 // Kroki po zapisie: [ikona, kiedy, tytuł, opis]
 const NEXT = [
-  ["message", "Teraz", "Sprawdź e-mail i SMS", "W ciągu kilku minut dostaniesz potwierdzenie zapisu. Jeśli e-maila nie ma, zajrzyj do folderu spam lub „Oferty”."],
-  ["bell", "Przed webinarem", "Przypomnienia z linkiem", "Wyślemy przypomnienia z linkiem do transmisji, także w dniu webinaru. Wystarczy kliknąć o 19:00."],
-  ["file", "Po webinarze", "Checklista i wzory wiadomości", "Po webinarze napisz na kontakt@ltttmedia.pl, a wyślę Ci checklistę w PDF i wzory wiadomości."],
+  ["message", "Teraz", "Sprawdź e-mail", "W ciągu kilku minut dostaniesz wiadomość z linkiem do nagrania i pakietem bonusowym (PDF). Jeśli jej nie ma, zajrzyj do folderu spam lub „Oferty”."],
+  ["play", "Obejrzyj nagranie", "Cztery kroki, jak wrócić do bazy zapytań", "Nagranie możesz oglądać w swoim tempie i wracać do wybranych fragmentów. Warto obejrzeć je razem z dyrektorem sprzedaży."],
+  ["file", "Wdróż", "Zacznij od Bonusu 1", "Pakiet bonusowy ma osiem bonusów ze skryptami. Przegląd CRM w 30 minut pokaże, ile zapytań nie dostało kontaktu."],
 ];
 
-const thanks = `${head("Dziękujemy za zapis na webinar | LTTT MEDIA", "Dziękujemy za zapis na webinar LTTT MEDIA.", URL_THANKS, "noindex, nofollow", "")}
+const thanks = `${head("Dziękujemy za odbiór dostępu do nagrania | LTTT MEDIA", "Wysłaliśmy dostęp do nagrania webinaru LTTT MEDIA.", URL_THANKS, "noindex, nofollow", "")}
 <body data-meta-event="CompleteRegistration">
 ${header("")}
 <main id="main">
   <section class="section--navy ty-hero">
     <div class="container ty-hero-inner">
       <span class="ty-check" aria-hidden="true">${icon("check")}</span>
-      <span class="eyebrow eyebrow--light">Zapis potwierdzony</span>
-      <h1>Dziękujemy, jesteś zapisany na webinar</h1>
-      <p class="ty-share">Prześlij link do webinaru dyrektorowi sprzedaży lub marketingu w swojej firmie, bo najwięcej zyskacie, gdy na transmisji będą osoby decyzyjne i handlowcy.</p>
-      <p class="ty-lead">Zarezerwuj ten termin w kalendarzu, żeby nic Ci nie umknęło.</p>
+      <span class="eyebrow eyebrow--light">Dostęp wysłany</span>
+      <h1>Dziękujemy, wysłaliśmy Ci dostęp do nagrania</h1>
+      <p class="ty-share">Prześlij link do tej strony dyrektorowi sprzedaży lub marketingu w swojej firmie. Każda osoba odbiera dostęp własnym adresem e-mail.</p>
+      <p class="ty-lead">Sprawdź skrzynkę, wiadomość powinna dotrzeć w kilka minut.</p>
 
       <div class="ty-ticket">
         <div class="ty-date" aria-hidden="true">
@@ -309,13 +277,12 @@ ${header("")}
           <span class="ty-date-dow">czw</span>
         </div>
         <div class="ty-ticket-body">
-          <p class="ty-ticket-label">Webinar na żywo · bezpłatnie</p>
+          <p class="ty-ticket-label">Nagranie webinaru · bezpłatnie</p>
           <p class="ty-ticket-title">${esc(TITLE_PAGE)}</p>
-          <p class="ty-ticket-meta">${icon("clock")}<span>${esc(EVENT_DATE_LABEL)} · ok. 45 min + pytania</span></p>
+          <p class="ty-ticket-meta">${icon("play")}<span>Webinar z ${esc(WEBINAR_DATE_LABEL)} · link w e-mailu</span></p>
           <div class="ty-actions">
-            <a class="btn btn-primary" href="${calUrl}" target="_blank" rel="noopener noreferrer">${icon("calendar")}Dodaj do Google Calendar</a>
-            <a class="btn ty-btn-ghost" href="webinar.ics" download="webinar-lttt-3-12-2026.ics">${icon("calendar")}Outlook / Apple (.ics)</a>
-            ${LIVE_URL ? `<a class="btn ty-btn-ghost" href="${esc(LIVE_URL)}" target="_blank" rel="noopener noreferrer">${icon("play")}Link do transmisji</a>` : ""}
+            ${LIVE_URL ? `<a class="btn btn-primary" href="${esc(LIVE_URL)}" target="_blank" rel="noopener noreferrer">${icon("play")}Obejrzyj nagranie</a>` : ""}
+            <a class="btn ty-btn-ghost" href="/silnik-sprzedazy-inwestycji/">Zobacz Silnik Sprzedaży Inwestycji</a>
           </div>
         </div>
       </div>
@@ -324,7 +291,7 @@ ${header("")}
 
   <section class="section section--white">
     <div class="container">
-      <div class="section-head section-head--left"><span class="eyebrow">Co dalej</span><h2>Co będzie się działo po zapisie</h2></div>
+      <div class="section-head section-head--left"><span class="eyebrow">Co dalej</span><h2>Co zrobić po otrzymaniu dostępu</h2></div>
       <ol class="wb-steps wb-steps--3">${NEXT.map(([ic, when, t, d]) => `
         <li class="wb-step">
           <div class="wb-step-marker"><span class="wb-step-icon">${icon(ic)}</span></div>
@@ -346,8 +313,8 @@ ${header("")}
           <img class="ty-avatar" src="${HOST_PHOTO}.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="${esc(HOST_NAME)}">
         </picture>
         <div class="ty-contact-text">
-          <p class="ty-contact-title">Do zobaczenia w czwartek!</p>
-          <p class="ty-contact-sub">${esc(HOST_NAME)}, ${esc(HOST_ROLE)}. Masz pytanie przed webinarem? Napisz lub zadzwoń.</p>
+          <p class="ty-contact-title">Masz pytanie po obejrzeniu?</p>
+          <p class="ty-contact-sub">${esc(HOST_NAME)}, ${esc(HOST_ROLE)}. Napisz lub zadzwoń.</p>
         </div>
         <div class="ty-contact-actions">
           <a class="btn btn-primary" href="tel:+48511205230">${icon("phone")}+48 511 205 230</a>
@@ -365,5 +332,6 @@ ${footer}
 fs.mkdirSync(path.join(root, SLUG, "dziekujemy"), { recursive: true });
 fs.writeFileSync(path.join(root, SLUG, "index.html"), page);
 fs.writeFileSync(path.join(root, SLUG, "dziekujemy", "index.html"), thanks);
-fs.writeFileSync(path.join(root, SLUG, "dziekujemy", "webinar.ics"), ICS);
+// Strona nie dotyczy już wydarzenia w kalendarzu: usuwamy stary plik .ics z poprzedniej wersji.
+try { fs.unlinkSync(path.join(root, SLUG, "dziekujemy", "webinar.ics")); } catch (e) {}
 console.log(`Wygenerowano /${SLUG}/ i /${SLUG}/dziekujemy/`);
