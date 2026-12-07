@@ -2102,3 +2102,6 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
 /* ---------- Landing: oś czasu na szarym tle (sekcja "Proces współpracy") ---------- */
 .section--bg .lp-tl-desc { background: var(--white); }
 .section--bg .lp-tl-num { box-shadow: 0 0 0 6px var(--bg), 0 6px 16px rgba(47, 95, 224, 0.3); }
+
+.lp-freeplan-cta { margin: 32px 0 0; }
+#bezplatny-plan .lp-who-problem { margin: 0 0 40px; max-width: 720px; }
