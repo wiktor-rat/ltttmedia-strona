@@ -2031,7 +2031,7 @@ html.lp-page { scroll-padding-top: 96px; overflow-x: clip; }
 .lp-hero--single .lp-hero-text { max-width: 720px; }
 .lp-hero--single h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; }
 .lp-hero--single .lp-hero-lead { max-width: 680px; }
-.lp-price-cta { white-space: nowrap; }
+.lp-price-cta { white-space: normal; text-align: center; }
 .lp-price-terms--single { grid-template-columns: minmax(0, 1fr); }
 .lp-float-cta { position: fixed; right: 24px; bottom: 24px; z-index: 900; padding: 14px 22px; font-size: 15px; box-shadow: 0 12px 30px rgba(47, 95, 224, 0.35); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
 .lp-float-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
@@ -2102,3 +2102,6 @@ body:has(.cookie-banner) .lp-float-cta { opacity: 0; pointer-events: none; }
 /* ---------- Landing: oś czasu na szarym tle (sekcja "Proces współpracy") ---------- */
 .section--bg .lp-tl-desc { background: var(--white); }
 .section--bg .lp-tl-num { box-shadow: 0 0 0 6px var(--bg), 0 6px 16px rgba(47, 95, 224, 0.3); }
+
+/* Dłuższe etykiety CTA (np. "Odbierz bezpłatny plan sprzedaży inwestycji") zawijają się na wąskich ekranach */
+.btn-primary--lg, .lp-price-cta { white-space: normal; text-align: center; max-width: 100%; }
