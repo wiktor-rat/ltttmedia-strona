@@ -293,7 +293,7 @@ const html = `<!DOCTYPE html>
   <section class="section section--white" id="bezplatny-plan">
     <div class="container">
       <div class="section-head section-head--left"><span class="eyebrow">Bezpłatny plan sprzedaży inwestycji</span><h2>Zacznij od bezpłatnego planu sprzedaży inwestycji</h2></div>
-      <p class="lp-who-problem">Zanim cokolwiek podpiszesz, pokazujemy Ci, co blokuje rezerwacje i co zrobilibyśmy w pierwszych 90 dniach. Plan dostajesz w formie krótkiego nagrania wideo na maila. Możesz od razu przesłać go zarządowi albo wdrożyć na własną rękę. To nie jest prezentacja sprzedażowa ani zobowiązanie: ofertę wysyłamy dopiero wtedy, gdy plan Ci się spodoba.</p>
+      <p class="lp-who-problem">Zanim cokolwiek podpiszesz, pokazujemy Ci, co blokuje rezerwacje i co zrobilibyśmy w pierwszych 90 dniach. Plan dostajesz w formie krótkiego nagrania wideo na maila. Możesz od razu przesłać go zarządowi albo wdrożyć na własną rękę. To nie jest zobowiązanie. Wraz z planem dostajesz w mailu naszą ofertę, którą możesz spokojnie przeanalizować.</p>
       <ol class="wb-steps wb-steps--3">${FREEPLAN_STEPS.map(([ic, when, t, d]) => `
         <li class="wb-step">
           <div class="wb-step-marker"><span class="wb-step-icon">${icon(ic)}</span></div>
