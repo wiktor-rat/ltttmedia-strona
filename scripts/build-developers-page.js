@@ -87,9 +87,9 @@ const icon = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none"
 
 const STEPS = [
   ["Rozmowa o planie sprzedaży", "Krótkie spotkanie online, bez prezentacji i długich briefów. Omawiamy cel sprzedażowy inwestycji i sprawdzamy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań.", "20–30 minut"],
-  ["Wstępny plan działań", "Dostajesz konkretny plan w formie krótkiego nagrania wideo na maila. Pokazujemy, co zmieniamy, w jakiej kolejności i jak wpłynie to na jakość leadów. Materiał możesz od razu przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
-  ["Oferta i prosta umowa", "Dopiero po akceptacji kierunku działań wysyłamy jedną przejrzystą ofertę. Zawiera wycenę, zakres prac, harmonogram oraz jasne warunki wypowiedzenia.", "1–2 dni robocze od akceptacji planu"],
-  ["Wdrożenie i konfiguracja", "Zbieramy dostępy, analizujemy dotychczasowe dane i układamy plan działań na pierwsze 90 dni. Konfigurujemy formularze kwalifikujące, automatyzacje powiadomień oraz pełny pomiar konwersji, po czym zatwierdzamy datę startu.", "ok. 7–10 dni roboczych"],
+  ["Plan sprzedaży i oferta w jednym mailu", "Dostajesz konkretny plan w formie krótkiego nagrania wideo, a w tym samym mailu naszą ofertę: wycenę, zakres prac, harmonogram i warunki wypowiedzenia. Pokazujemy, co zmieniamy, w jakiej kolejności i jak wpłynie to na jakość leadów. Całość możesz od razu przesłać zarządowi.", "do 3 dni roboczych od rozmowy"],
+  ["Decyzja i prosta umowa", "Plan i ofertę analizujesz we własnym tempie, bez presji. Jeśli chcesz ruszyć, podpisujemy prostą umowę z jasnymi warunkami wypowiedzenia i ustalamy datę startu.", "1–2 dni robocze od decyzji"],
+  ["Wdrożenie i konfiguracja", "Zbieramy dostępy, analizujemy dotychczasowe dane i dopracowujemy plan na pierwsze 90 dni. Konfigurujemy formularze kwalifikujące, automatyzacje powiadomień oraz pełny pomiar konwersji, po czym zatwierdzamy datę startu.", "ok. 7–10 dni roboczych"],
   ["Start kampanii i raport atrybucji", "Uruchamiamy kampanie Meta i Google Ads oraz automatyczny pierwszy kontakt z leadem. Co tydzień optymalizujemy budżet, a po 30 dniach dostarczamy pełny raport od kliknięcia do rezerwacji.", "pierwsze 30 dni"],
 ];
 
@@ -99,8 +99,8 @@ const FREEPLAN_STEPS = [
   ["video", "Krok 3", "Nagranie z planem", "Do 3 dni roboczych od rozmowy dostajesz na maila krótkie nagranie wideo z planem sprzedaży inwestycji na pierwsze 90 dni."],
 ];
 
-const PRICE_NOTE = "Finalną wycenę dla Twojej inwestycji podajemy w ofercie, po rozmowie i akceptacji wstępnego planu działań.";
-const PRICE_IN = ["Plan działań na pierwsze 90 dni", "Prowadzenie kampanii Meta Ads i Google Ads", "Kwalifikacja, scoring i automatyzacja pierwszego kontaktu", "Konfiguracja analityki i raport atrybucji do rezerwacji", "Dedykowany opiekun projektu", "Miesięczny przegląd KPI i wyników (online)"];
+const PRICE_NOTE = "Wycenę dla Twojej inwestycji dostajesz w mailu razem z bezpłatnym planem sprzedaży, po rozmowie.";
+const PRICE_IN = ["Prowadzenie kampanii Meta Ads i Google Ads", "Kwalifikacja, scoring i automatyzacja pierwszego kontaktu", "Konfiguracja analityki i raport atrybucji do rezerwacji", "Dedykowany opiekun projektu", "Miesięczny przegląd KPI i wyników (online)"];
 const PRICE_EXTRA = [
   ["Poza pakietem", "Budżet mediowy w Meta i Google rozliczacie bezpośrednio z platformami, na własnych kontach reklamowych. Bramka SMS do automatycznych powiadomień rozliczana jest według faktycznego zużycia."],
   ["Opcje dodatkowe", "Wizyty naszego zespołu w biurze sprzedaży lub inwestycji (np. dzień startowy, warsztat z zespołem handlowym) wyceniamy indywidualnie."],
@@ -123,9 +123,9 @@ const COMPARE = [
 ];
 
 const FAQ = [
-  ["Co wchodzi w abonament i jakie są dodatkowe koszty?", "Abonament zaczyna się od 7 500 zł netto miesięcznie i obejmuje analizę lejka, plan sprzedaży na pierwsze 90 dni, prowadzenie kampanii Meta i Google Ads, kwalifikację zapytań, automatyzację oraz raportowanie do rezerwacji. Finalną wycenę podajemy w ofercie po akceptacji wstępnego planu działań. Osobno płacisz budżet reklamowy bezpośrednio do Meta i Google oraz koszt bramki SMS według faktycznego zużycia. Wizyty naszego zespołu na inwestycji wyceniamy indywidualnie."],
+  ["Co wchodzi w abonament i jakie są dodatkowe koszty?", "Abonament zaczyna się od 7 500 zł netto miesięcznie i obejmuje analizę lejka, prowadzenie kampanii Meta i Google Ads, kwalifikację zapytań, automatyzację oraz raportowanie do rezerwacji. Wycenę dla Twojej inwestycji dostajesz w mailu razem z bezpłatnym planem sprzedaży. Osobno płacisz budżet reklamowy bezpośrednio do Meta i Google oraz koszt bramki SMS według faktycznego zużycia. Wizyty naszego zespołu na inwestycji wyceniamy indywidualnie."],
   ["Czy gwarantujecie sprzedaż lokali?", "Nie obiecujemy konkretnej liczby sprzedanych mieszkań, bo wynik zależy również od produktu, ceny za m², lokalizacji i pracy biura sprzedaży. Gwarantujemy pełną przejrzystość: raport atrybucji od reklamy do rezerwacji pokazuje czarno na białym, co dowozi kupujących. Jeśli któryś element oferty lub procesu blokuje konwersję, mówimy o tym wprost i wskażemy konkretne zmiany."],
-  ["Jak szybko zobaczymy pierwsze efekty?", "Wstępny plan dostajesz do 3 dni roboczych po rozmowie o planie sprzedaży, a samo wdrożenie (dostępy, analityka, kampanie i automatyzacje) zajmuje ok. 7–10 dni roboczych. Pierwsze kwalifikowane zapytania pojawiają się zazwyczaj już w pierwszym tygodniu emisji reklam. Pełny raport atrybucji od kliknięcia do rezerwacji otrzymujesz po 30 dniach od startu."],
+  ["Jak szybko zobaczymy pierwsze efekty?", "Plan sprzedaży razem z ofertą dostajesz do 3 dni roboczych po rozmowie, a samo wdrożenie (dostępy, analityka, kampanie i automatyzacje) zajmuje ok. 7–10 dni roboczych. Pierwsze kwalifikowane zapytania pojawiają się zazwyczaj już w pierwszym tygodniu emisji reklam. Pełny raport atrybucji od kliknięcia do rezerwacji otrzymujesz po 30 dniach od startu."],
   ["Czy musimy zmieniać CRM i jak mocno angażuje to handlowców?", "Nie zmieniacie swojego systemu CRM. Pierwszą obsługę, scoring i automatyczne powiadomienia prowadzimy w naszej warstwie automatyzacji, a handlowcy dostają gotowy, oceniony kontakt z alertem, bez ręcznego przepisywania danych. Ich rola ogranicza się do kontaktu z zakwalifikowanym klientem i raportowania statusów spotkań."],
   ["Na jak długo podpisujemy umowę i jak wygląda rezygnacja?", "Umowę zawieramy na minimum 3 miesiące, bo tyle potrzeba na rzetelne przetestowanie i optymalizację lejka. Po tym czasie możesz zakończyć współpracę bez dodatkowych zobowiązań, a przy jej przedłużeniu obowiązuje miesięczny okres wypowiedzenia. Konta reklamowe i dane historyczne należą wyłącznie do Ciebie, a pełną bazę kontaktów z naszego systemu eksportujemy i przekazujemy Ci w całości."],
 ];
@@ -467,7 +467,7 @@ const html = `<!DOCTYPE html>
         <ol class="lp-cta-steps">
           <li><span class="lp-cta-num" aria-hidden="true">1</span><div><strong>Wypełnij formularz</strong> obok albo zadzwoń bezpośrednio: <a href="tel:+48511205230">+48 511 205 230</a>.</div></li>
           <li><span class="lp-cta-num" aria-hidden="true">2</span><div><strong>W ciągu 24 godzin</strong> wracamy z propozycją terminu krótkiej rozmowy online (20–30 min).</div></li>
-          <li><span class="lp-cta-num" aria-hidden="true">3</span><div><strong>Omówimy lejek Twojej inwestycji</strong> i wskażemy wąskie gardła. Do 3 dni roboczych dostajesz wstępny plan działań w formie krótkiego wideo.</div></li>
+          <li><span class="lp-cta-num" aria-hidden="true">3</span><div><strong>Omówimy lejek Twojej inwestycji</strong> i wskażemy wąskie gardła. Do 3 dni roboczych dostajesz plan w formie krótkiego wideo, a w tym samym mailu naszą ofertę.</div></li>
         </ol>
         <div class="lp-cta-contact">
           <a class="lp-cta-chip" href="tel:+48511205230"><span class="lp-cta-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Telefon</small>+48 511 205 230</span></a>
@@ -497,7 +497,7 @@ const html = `<!DOCTYPE html>
             data-cookie-consent-provider="auto"
             title="Formularz: bezpłatny plan sprzedaży inwestycji"></iframe>
         </div>
-        <p class="lp-form-note">Rozmowa jest bezpłatna i do niczego nie zobowiązuje. Ofertę wysyłamy dopiero po akceptacji wstępnego planu działań.</p>
+        <p class="lp-form-note">Rozmowa i plan są bezpłatne i do niczego nie zobowiązują. Ofertę dostajesz w tym samym mailu co plan, a decyzję podejmujesz bez presji.</p>
       </div>
     </div>
   </section>
@@ -599,7 +599,7 @@ const URL_THANKS = `${URL_PAGE}dziekujemy/`;
 const THANKS_NEXT = [
   ["phone", "Do 24 godzin", "Propozycja terminu", "Wracamy telefonicznie lub e-mailem z propozycją terminu krótkiej rozmowy online (20–30 min)."],
   ["target", "Rozmowa o planie sprzedaży", "Omówimy lejek Twojej inwestycji", "Sprawdzimy, gdzie lejek traci skuteczność: w ruchu, na stronie lub w obsłudze zapytań. Bez prezentacji i długich briefów."],
-  ["video", "Do 3 dni roboczych", "Wstępny plan działań", "Dostajesz plan w formie krótkiego nagrania wideo na maila. Materiał możesz od razu przesłać zarządowi."],
+  ["video", "Do 3 dni roboczych", "Plan sprzedaży i oferta", "Dostajesz plan w formie krótkiego nagrania wideo, a w tym samym mailu naszą ofertę. Całość możesz od razu przesłać zarządowi."],
 ];
 const thanks = `<!DOCTYPE html>
 <html lang="pl" class="lp-page">
