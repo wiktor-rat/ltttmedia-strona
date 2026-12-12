@@ -146,8 +146,11 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .hero{background:var(--navy);color:#fff;padding:84px 0 100px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-160px;top:-180px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(47,95,224,.65) 0%,rgba(47,95,224,.08) 55%,transparent 70%);pointer-events:none}
 .hero::after{content:"";position:absolute;left:-80px;bottom:-140px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(47,95,224,.18) 0%,transparent 65%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;max-width:860px}
-.hero .lead{color:#BBC8E8;max-width:700px}
+.hero .wrap{position:relative;z-index:1;max-width:1100px;display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+.hero-text{min-width:0}
+.hero-photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,.45);flex-shrink:0}
+.hero-photo img{display:block;width:100%;height:auto}
+.hero .lead{color:#BBC8E8;max-width:580px}
 .hero .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .hero .badge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:8px 14px;font-size:14px;color:#C8D6F0;transition:background .15s,border-color .15s}
 .hero .badge:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
@@ -323,6 +326,8 @@ footer a:hover{color:#C8D6F0}
   .g2,.g3{grid-template-columns:1fr}
   section{padding:60px 0}
   .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-photo{max-width:240px;margin:0 auto}
   .form-wrap{padding:26px 20px}
   .hero .ctas,.hero .badges{flex-direction:column;align-items:flex-start}
   .hero .ctas .btn{width:100%;justify-content:center}
@@ -366,6 +371,7 @@ footer a:hover{color:#C8D6F0}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
+  <div class="hero-text">
     <div class="eyebrow">Seller Access – LTTT MEDIA</div>
     <h1>Same leady to za mało.<br>Zbuduj markę i proces,<br>które zamieniają zapytania<br>w umowy.</h1>
     <p class="lead">Kampania reklamowa to nie produkt. Produkt to lokalny, rozpoznawalny brand biura, stały dopływ sprzedających i system, który kwalifikuje każde zapytanie zanim trafi do agenta.</p>
@@ -410,6 +416,13 @@ footer a:hover{color:#C8D6F0}
         <div class="pt-unit"><span id="pt-s">--</span><small>sek</small></div>
       </div>
     </div>
+  </div>
+  <div class="hero-photo">
+    <picture>
+      <source srcset="https://ltttmedia.pl/img/wiktor-seller-800.webp" type="image/webp">
+      <img src="https://ltttmedia.pl/img/wiktor-seller-800.jpg" alt="Wiktor Rataj – Founder &amp; Owner LTTT MEDIA" width="800" height="1128" loading="eager">
+    </picture>
+  </div>
   </div>
 </section>
 
