@@ -148,8 +148,8 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .hero::after{content:"";position:absolute;left:-80px;bottom:-140px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(47,95,224,.18) 0%,transparent 65%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;max-width:1100px;display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
 .hero-text{min-width:0}
-.hero-photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,.45);flex-shrink:0}
-.hero-photo img{display:block;width:100%;height:auto}
+.hero-photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 28px 72px rgba(0,0,0,.45);flex-shrink:0;max-height:480px}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .hero .lead{color:#BBC8E8;max-width:580px}
 .hero .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .hero .badge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:8px 14px;font-size:14px;color:#C8D6F0;transition:background .15s,border-color .15s}
