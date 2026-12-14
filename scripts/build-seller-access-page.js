@@ -44,8 +44,8 @@ const URL_TERMS   = 'https://ltttmedia.pl/regulamin/';
 
 // Zdjęcie Wiktora – pełne URL (subdomena musi używać absolute URL)
 // Zdjęcie z silnik-sprzedazy-inwestycji/img/
-const WIKTOR_PHOTO_JPG  = 'https://ltttmedia.pl/silnik-sprzedazy-inwestycji/img/wiktor-rataj-lp.jpg';
-const WIKTOR_PHOTO_WEBP = 'https://ltttmedia.pl/silnik-sprzedazy-inwestycji/img/wiktor-rataj-lp-800.webp';
+const WIKTOR_PHOTO_JPG  = 'https://ltttmedia.pl/img/wiktor-seller-800.jpg';
+const WIKTOR_PHOTO_WEBP = 'https://ltttmedia.pl/img/wiktor-seller-800.webp';
 
 // ===== POMOCNICZE =====
 function esc(t) {
@@ -247,7 +247,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 /* kto za tym stoi */
 .wiktor-block{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:36px;margin-top:0}
 @media(max-width:620px){.wiktor-block{grid-template-columns:1fr;text-align:center}.wiktor-photo-wrap{display:flex;justify-content:center}}
-.wiktor-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--blue-soft);display:block}
+.wiktor-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid var(--blue-soft);display:block}
 .wiktor-name{font-family:"Manrope",sans-serif;font-weight:800;font-size:19px;margin-bottom:4px}
 .wiktor-role{color:var(--muted);font-size:14px;margin-bottom:12px}
 .wiktor-bio{color:var(--muted);font-size:15px;line-height:1.65;max-width:600px}
@@ -852,8 +852,8 @@ footer a:hover{color:#C8D6F0}
 </section>
 
 <!-- WYNIKI – ukryte do uzupełnienia danymi case study -->
-<!-- TODO: uzupełnij danymi case study przed publikacją, następnie usuń atrybut hidden -->
-<section id="wyniki" hidden>
+<!-- TODO: uzupełnij danymi case study przed publikacją, następnie usuń styl display:none -->
+<section id="wyniki" style="display:none">
   <div class="wrap">
     <div class="eyebrow">Wyniki</div>
     <h2>Konkretne efekty dla biur nieruchomości.</h2>
