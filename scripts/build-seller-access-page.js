@@ -80,10 +80,7 @@ function buildMain() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Consent Mode v2 + GTM. Pełny URL bo subdomena. -->
-<script src="https://ltttmedia.pl/consent.js" defer></script>
 <!-- Śledzenie zdarzeń (kontakt, zaangażowanie). Pełny URL bo subdomena. -->
-<!-- TODO: rozważ osobny plik lp-tracking-seller-access.js z PAGE="seller-access" zamiast "silnik-sprzedazy-inwestycji" -->
 <script src="https://ltttmedia.pl/lp-tracking.js" defer></script>
 <style>
 :root{
@@ -1023,8 +1020,6 @@ function buildThanks() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Dziękujemy – ${esc(FREE_NAME)} | LTTT MEDIA Seller Access</title>
-<!-- Consent Mode v2 + GTM. Pełny URL bo subdomena. -->
-<script src="https://ltttmedia.pl/consent.js" defer><\/script>
 <script src="https://ltttmedia.pl/lp-tracking.js" defer><\/script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
